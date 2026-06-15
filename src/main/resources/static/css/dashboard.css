@@ -1,0 +1,2521 @@
+/* ==============================================================================================================================
+   DASHBOARD.CSS
+   Dashboard page styles for Smart Finance Tracker.
+
+   Responsibilities:
+   1. Style Dashboard KPI summary cards
+   2. Style Dashboard wallet preview cards
+   3. Style analytics cards, charts and recent operations
+   4. Style monthly summary, category analytics and top expenses
+   5. Style empty states and the custom balance calendar
+   6. Provide Dashboard-specific responsive and desktop-only rules
+============================================================================================================================== */
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 1 — DASHBOARD HEADER / DATE
+   Controls only the top utility header and date pill.
+============================================================================================================================== */
+
+.dashboard-reference-header {
+    align-items: flex-start;
+}
+
+.dashboard-date-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 58px;
+    padding: 0 22px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+
+    color: var(--text);
+    font-weight: 950;
+    white-space: nowrap;
+
+    box-shadow: var(--shadow-soft);
+}
+
+/* The dashboard reference header is currently hidden. */
+#dashboardPage .dashboard-reference-header {
+    display: none !important;
+}
+
+#dashboardPage {
+    padding-top: 0 !important;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 1.5 — DASHBOARD KPI SUMMARY CARDS
+   Controls only the top 4 Dashboard KPI cards.
+   Goal:
+   1. the amount must not overlap the icon
+   2. amounts up to 10,000,000.00 € should fit safely
+============================================================================================================================== */
+
+#dashboardPage .dashboard-kpi-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 16px !important;
+}
+
+#dashboardPage .summary-card {
+    position: relative !important;
+
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 178px !important;
+    padding: 0 !important;
+
+    border: 1px solid #e6edf7 !important;
+    border-radius: 20px !important;
+    background: #ffffff !important;
+
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05) !important;
+    overflow: hidden !important;
+
+    transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+#dashboardPage .summary-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 16px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+#dashboardPage .summary-card::before {
+    display: none !important;
+}
+
+#dashboardPage .summary-card-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+
+    position: relative !important;
+    z-index: 2 !important;
+
+    height: 100% !important;
+    padding: 24px 22px 20px !important;
+}
+
+#dashboardPage .summary-card-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 72px !important;
+    align-items: start !important;
+    gap: 12px !important;
+
+    margin-bottom: 14px !important;
+}
+
+#dashboardPage .summary-card h3 {
+    margin: 0 !important;
+
+    color: #52617f !important;
+    font-size: 18px !important;
+    line-height: 1.1 !important;
+    font-weight: 950 !important;
+
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+#dashboardPage .summary-card-value {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    margin: 0 0 12px 0 !important;
+
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+
+    color: #06143a !important;
+    font-size: clamp(20px, 1.55vw, 36px) !important;
+    line-height: 0.96 !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.045em !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+#dashboardPage .summary-card-value.summary-money-small {
+    font-size: clamp(22px, 1.6vw, 36px) !important;
+}
+
+#dashboardPage .summary-card-value.summary-money-medium {
+    font-size: clamp(20px, 1.45vw, 32px) !important;
+}
+
+#dashboardPage .summary-card-value.summary-money-large {
+    font-size: clamp(18px, 1.3vw, 28px) !important;
+}
+
+#dashboardPage .summary-card-description {
+    margin: 0 !important;
+    max-width: 100% !important;
+
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+}
+
+#dashboardPage .summary-description-light {
+    color: rgba(255, 255, 255, 0.94) !important;
+}
+
+#dashboardPage .summary-description-positive {
+    color: #00a870 !important;
+}
+
+#dashboardPage .summary-description-negative {
+    color: #ff2638 !important;
+}
+
+#dashboardPage .summary-description-neutral {
+    color: #64748b !important;
+}
+
+#dashboardPage .summary-card-icon {
+    display: grid !important;
+    place-items: center !important;
+
+    width: 72px !important;
+    height: 72px !important;
+
+    border-radius: 22px !important;
+
+    font-size: 28px !important;
+    line-height: 1 !important;
+
+    flex-shrink: 0 !important;
+}
+
+/* ---------- Total card ---------- */
+
+#dashboardPage .summary-card-total {
+    background:
+            radial-gradient(circle at 90% 95%, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0.16) 32%, transparent 33%),
+            linear-gradient(135deg, #2474f5 0%, #2f82ff 100%) !important;
+
+    border-color: rgba(47, 109, 246, 0.35) !important;
+}
+
+#dashboardPage .summary-card-total::before {
+    background: rgba(255, 255, 255, 0.30) !important;
+}
+
+#dashboardPage .summary-card-total h3,
+#dashboardPage .summary-card-total .summary-card-value {
+    color: #ffffff !important;
+}
+
+#dashboardPage .summary-card-total .summary-card-icon {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}
+
+/* ---------- Income ---------- */
+
+#dashboardPage .summary-card-income {
+    background: linear-gradient(180deg, #f6fffb 0%, #eefbf5 100%) !important;
+    border-color: #d8f3e5 !important;
+}
+
+#dashboardPage .summary-card-income::before {
+    background: linear-gradient(90deg, #16b981 0%, #35d399 100%) !important;
+}
+
+#dashboardPage .summary-card-income h3 {
+    color: #45607d !important;
+}
+
+#dashboardPage .summary-card-income .summary-card-value {
+    color: #06143a !important;
+}
+
+#dashboardPage .summary-card-income .summary-card-icon {
+    background: #e4f7ee !important;
+    color: #00a870 !important;
+}
+
+/* ---------- Expense ---------- */
+
+#dashboardPage .summary-card-expense {
+    background: linear-gradient(180deg, #fff9fa 0%, #fff1f3 100%) !important;
+    border-color: #ffd9df !important;
+}
+
+#dashboardPage .summary-card-expense::before {
+    background: linear-gradient(90deg, #ff4d67 0%, #ff7a8d 100%) !important;
+}
+
+#dashboardPage .summary-card-expense h3 {
+    color: #45607d !important;
+}
+
+#dashboardPage .summary-card-expense .summary-card-value {
+    color: #06143a !important;
+}
+
+#dashboardPage .summary-card-expense .summary-card-icon {
+    background: #ffecef !important;
+    color: #ff3158 !important;
+}
+
+/* ---------- Forecast ---------- */
+
+#dashboardPage .summary-card-forecast {
+    background: linear-gradient(180deg, #fbf9ff 0%, #f4f0ff 100%) !important;
+    border-color: #e4dbff !important;
+}
+
+#dashboardPage .summary-card-forecast::before {
+    background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%) !important;
+}
+
+#dashboardPage .summary-card-forecast h3 {
+    color: #45607d !important;
+}
+
+#dashboardPage .summary-card-forecast .summary-card-value {
+    color: #06143a !important;
+}
+
+#dashboardPage .summary-card-forecast .summary-card-icon {
+    background: #ede7ff !important;
+    color: #7c5cff !important;
+}
+
+
+
+/* ---------- BLOCK 1.6 — KPI responsive ---------- */
+
+@media (max-width: 1366px) {
+    #dashboardPage .dashboard-kpi-grid {
+        gap: 14px !important;
+    }
+
+    #dashboardPage .summary-card {
+        min-height: 158px !important;
+    }
+
+    #dashboardPage .summary-card-content {
+        padding: 22px 20px 18px !important;
+    }
+
+    #dashboardPage .summary-card-head {
+        grid-template-columns: minmax(0, 1fr) 58px !important;
+        gap: 14px !important;
+        margin-bottom: 14px !important;
+    }
+
+    #dashboardPage .summary-card h3 {
+        font-size: 15px !important;
+    }
+
+    #dashboardPage .summary-card-value {
+        font-size: clamp(20px, 1.55vw, 32px) !important;
+    }
+
+    #dashboardPage .summary-card-icon {
+        width: 58px !important;
+        height: 58px !important;
+        border-radius: 18px !important;
+        font-size: 24px !important;
+    }
+
+    #dashboardPage .summary-card-description {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 1080px) {
+    #dashboardPage .dashboard-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #dashboardPage .summary-card-total {
+        grid-column: span 2 !important;
+    }
+}
+
+@media (max-width: 720px) {
+    #dashboardPage .dashboard-kpi-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    #dashboardPage .summary-card-total {
+        grid-column: auto !important;
+    }
+
+    #dashboardPage .summary-card {
+        min-height: 155px !important;
+        border-radius: 22px !important;
+    }
+
+    #dashboardPage .summary-card-head {
+        grid-template-columns: minmax(0, 1fr) 58px !important;
+        gap: 14px !important;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 2 — DASHBOARD WALLETS
+   Controls only the wallets block on the Dashboard.
+
+   Block structure:
+   2.1 — outer white "My wallets" card
+   2.2 — top row: title + "All wallets" link
+   2.3 — horizontal wallet row with scrolling
+   2.4 — single wallet card
+   2.5 — wallet icon, name and balance
+   2.6 — action buttons: Add / Withdraw / Transfer
+   2.7 — card accent line
+   2.8 — fallback colors if JS does not provide wallet.color
+   2.9 — wallet block responsiveness
+
+   - cards do not wrap down;
+   - 4 cards are visible on desktop;
+   - remaining cards are available through horizontal scroll;
+   - real wallet colors come from JS through CSS variables.
+============================================================================================================================== */
+
+/* ---------- BLOCK 2.1 — Wallets main card / Outer wallet block card ---------- */
+
+.dashboard-main-wallets-card {
+    padding: 22px 26px 26px !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+
+    border: 1px solid #e6edf7 !important;
+    border-radius: 24px !important;
+    background: #ffffff !important;
+
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.045) !important;
+    overflow: hidden !important;
+}
+
+/* ---------- BLOCK 2.2 — Wallets header / Title and link ---------- */
+
+.dashboard-main-wallets-card .card-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+
+    margin-bottom: 18px !important;
+}
+
+.dashboard-main-wallets-card .card-header h2 {
+    margin: 0 !important;
+
+    color: #06143a !important;
+    font-size: clamp(28px, 2.25vw, 42px) !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.045em !important;
+}
+
+.dashboard-main-wallets-card .dashboard-link-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 34px !important;
+    padding: 0 14px !important;
+
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+
+    color: #1f6bff !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+}
+
+.dashboard-main-wallets-card .dashboard-link-btn:hover {
+    background: rgba(31, 107, 255, 0.08) !important;
+}
+
+/* ---------- BLOCK 2.3 — Wallets horizontal scroll row / Horizontal wallet row ---------- */
+
+.dashboard-wallets-grid {
+    --wallets-gap: 18px;
+    --wallets-visible-count: 4;
+
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: none !important;
+    grid-auto-columns: calc(
+            (100% - (var(--wallets-gap) * (var(--wallets-visible-count) - 1)))
+            / var(--wallets-visible-count)
+    ) !important;
+
+    gap: var(--wallets-gap) !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 8px 6px 18px !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-left: 6px !important;
+
+    scrollbar-width: thin !important;
+    scrollbar-color: #c7d6ea transparent !important;
+}
+
+.dashboard-wallets-grid::-webkit-scrollbar {
+    height: 8px !important;
+}
+
+.dashboard-wallets-grid::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.dashboard-wallets-grid::-webkit-scrollbar-thumb {
+    border-radius: 999px !important;
+    background: #c7d6ea !important;
+}
+
+.dashboard-wallets-grid::-webkit-scrollbar-thumb:hover {
+    background: #9fb3d1 !important;
+}
+
+/* ---------- BLOCK 2.4 — Wallet preview card / Single wallet card ---------- */
+
+.dashboard-wallet-preview {
+    --wallet-color: #2f6df6;
+    --wallet-soft: rgba(47, 109, 246, 0.10);
+    --wallet-border: rgba(47, 109, 246, 0.22);
+    --wallet-shadow: rgba(47, 109, 246, 0.12);
+    --wallet-tint-1: rgba(47, 109, 246, 0.08);
+    --wallet-tint-2: rgba(47, 109, 246, 0.18);
+
+    position: relative !important;
+    isolation: isolate !important;
+
+    display: grid !important;
+    grid-template-columns: 46px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+    column-gap: 14px !important;
+    row-gap: 9px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 166px !important;
+    padding: 20px 14px 16px !important;
+
+    border: 1px solid var(--wallet-border) !important;
+    border-radius: 22px !important;
+    background:
+            radial-gradient(circle at 92% 10%, var(--wallet-tint-2) 0%, transparent 34%),
+            linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.97) 58%, var(--wallet-tint-1) 100%) !important;
+    box-shadow:
+            0 14px 30px rgba(15, 23, 42, 0.055),
+            0 3px 10px rgba(15, 23, 42, 0.035) !important;
+
+    overflow: hidden !important;
+    scroll-snap-align: start !important;
+
+    transition:
+            transform 0.18s ease,
+            box-shadow 0.18s ease,
+            border-color 0.18s ease !important;
+}
+
+.dashboard-wallet-preview::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+
+    height: 4px !important;
+    background: linear-gradient(90deg, var(--wallet-color), rgba(255, 255, 255, 0.28)) !important;
+    z-index: 0 !important;
+}
+
+.dashboard-wallet-preview::after {
+    content: "" !important;
+    position: absolute !important;
+    right: -46px !important;
+    top: -46px !important;
+
+    width: 132px !important;
+    height: 132px !important;
+    border-radius: 50% !important;
+
+    background: radial-gradient(circle, var(--wallet-soft) 0%, transparent 70%) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+.dashboard-wallet-preview:hover {
+    transform: translateY(-3px) !important;
+    border-color: var(--wallet-color) !important;
+    box-shadow:
+            0 18px 36px var(--wallet-shadow),
+            0 6px 16px rgba(15, 23, 42, 0.055) !important;
+}
+
+.dashboard-wallets-grid .dashboard-wallet-preview:nth-child(1) {
+    --wallet-tint-1: rgba(132, 204, 22, 0.10);
+    --wallet-tint-2: rgba(132, 204, 22, 0.20);
+}
+
+.dashboard-wallets-grid .dashboard-wallet-preview:nth-child(2) {
+    --wallet-tint-1: rgba(239, 68, 68, 0.10);
+    --wallet-tint-2: rgba(239, 68, 68, 0.20);
+}
+
+.dashboard-wallets-grid .dashboard-wallet-preview:nth-child(3) {
+    --wallet-tint-1: rgba(139, 92, 246, 0.10);
+    --wallet-tint-2: rgba(139, 92, 246, 0.20);
+}
+
+.dashboard-wallets-grid .dashboard-wallet-preview:nth-child(4) {
+    --wallet-tint-1: rgba(245, 158, 11, 0.10);
+    --wallet-tint-2: rgba(245, 158, 11, 0.20);
+}
+
+.dashboard-wallet-preview-top,
+.dashboard-wallet-preview-balance,
+.dashboard-wallet-actions,
+.wallet-accent-line {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.dashboard-wallet-preview-top {
+    display: contents !important;
+}
+
+.dashboard-wallet-preview-top div {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    min-width: 0 !important;
+    align-self: center !important;
+}
+
+/* ---------- BLOCK 2.5 — Wallet identity / Icon, name and balance ---------- */
+
+.dashboard-wallet-icon {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 46px !important;
+    height: 46px !important;
+
+    border-radius: 15px !important;
+    background: var(--wallet-soft) !important;
+
+    color: var(--wallet-color) !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+
+    box-shadow:
+            inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+            0 8px 18px var(--wallet-shadow) !important;
+}
+
+.dashboard-wallet-preview strong {
+    display: block !important;
+
+    max-width: 100% !important;
+    overflow: hidden !important;
+
+    color: #334765 !important;
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+    font-weight: 950 !important;
+
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+.dashboard-wallet-preview-balance {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+
+    margin: 0 !important;
+
+    color: #06143a !important;
+    font-size: 23px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.035em !important;
+    font-variant-numeric: tabular-nums !important;
+
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+/* ---------- BLOCK 2.6 — Wallet action buttons / Action buttons ---------- */
+.dashboard-wallet-actions {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+
+    display: grid !important;
+    grid-template-columns: 1.08fr 1fr 1.32fr !important;
+    gap: 7px !important;
+
+    margin-top: 8px !important;
+}
+
+.dashboard-wallet-actions .wallet-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 5px !important;
+
+    border: 1px solid rgba(67, 85, 122, 0.12) !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.84) !important;
+
+    color: #34486d !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    font-weight: 900 !important;
+
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.04) !important;
+
+    transition:
+            transform 0.16s ease,
+            box-shadow 0.16s ease,
+            background 0.16s ease,
+            border-color 0.16s ease,
+            color 0.16s ease !important;
+}
+
+.dashboard-wallet-actions .wallet-action-btn span,
+.dashboard-wallet-actions .wallet-action-btn strong {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+.dashboard-wallet-actions .wallet-action-btn span {
+    flex: 0 0 auto !important;
+
+    font-size: 12px !important;
+    font-weight: 950 !important;
+}
+
+.dashboard-wallet-actions .wallet-action-btn strong {
+    min-width: 0 !important;
+    overflow: visible !important;
+
+    font-size: 11px !important;
+    font-weight: 900 !important;
+
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+}
+
+.dashboard-wallet-actions .wallet-action-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 18px rgba(15, 23, 42, 0.08) !important;
+}
+
+.dashboard-wallet-actions .wallet-income-btn {
+    background: rgba(0, 168, 112, 0.10) !important;
+    border-color: rgba(0, 168, 112, 0.20) !important;
+    color: #00895d !important;
+}
+
+.dashboard-wallet-actions .wallet-expense-btn {
+    background: rgba(255, 49, 88, 0.09) !important;
+    border-color: rgba(255, 49, 88, 0.18) !important;
+    color: #d92d4c !important;
+}
+
+.dashboard-wallet-actions .wallet-transfer-btn {
+    background: rgba(31, 107, 255, 0.10) !important;
+    border-color: rgba(31, 107, 255, 0.18) !important;
+    color: #1f5fe0 !important;
+}
+
+.dashboard-wallet-actions .wallet-income-btn:hover {
+    background: #00a870 !important;
+    border-color: #00a870 !important;
+    color: #ffffff !important;
+}
+
+.dashboard-wallet-actions .wallet-expense-btn:hover {
+    background: #ff3158 !important;
+    border-color: #ff3158 !important;
+    color: #ffffff !important;
+}
+
+.dashboard-wallet-actions .wallet-transfer-btn:hover {
+    background: #1f6bff !important;
+    border-color: #1f6bff !important;
+    color: #ffffff !important;
+}
+
+/* ---------- BLOCK 2.7 — Wallet accent line / Bottom accent line ---------- */
+
+.wallet-accent-line {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+
+    width: 100% !important;
+    height: 2px !important;
+    margin-top: 2px !important;
+
+    border-radius: 999px !important;
+    background: var(--wallet-color, #2f6df6) !important;
+}
+
+/* ---------- BLOCK 2.8 — Wallet fallback colors / Default colors ---------- */
+
+.dashboard-wallet-preview:nth-child(10n + 1),
+.wallet-blue {
+    --wallet-color: #06b6d4;
+    --wallet-soft: rgba(6, 182, 212, 0.12);
+    --wallet-border: rgba(6, 182, 212, 0.26);
+    --wallet-shadow: rgba(6, 182, 212, 0.14);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 2),
+.wallet-lime {
+    --wallet-color: #78c800;
+    --wallet-soft: rgba(120, 200, 0, 0.12);
+    --wallet-border: rgba(120, 200, 0, 0.26);
+    --wallet-shadow: rgba(120, 200, 0, 0.15);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 3),
+.wallet-red {
+    --wallet-color: #ef4444;
+    --wallet-soft: rgba(239, 68, 68, 0.10);
+    --wallet-border: rgba(239, 68, 68, 0.24);
+    --wallet-shadow: rgba(239, 68, 68, 0.13);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 4),
+.wallet-orange {
+    --wallet-color: #f59e0b;
+    --wallet-soft: rgba(245, 158, 11, 0.12);
+    --wallet-border: rgba(245, 158, 11, 0.26);
+    --wallet-shadow: rgba(245, 158, 11, 0.14);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 5),
+.wallet-green {
+    --wallet-color: #00a870;
+    --wallet-soft: rgba(0, 168, 112, 0.10);
+    --wallet-border: rgba(0, 168, 112, 0.24);
+    --wallet-shadow: rgba(0, 168, 112, 0.14);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 6),
+.wallet-purple {
+    --wallet-color: #7c5cff;
+    --wallet-soft: rgba(124, 92, 255, 0.11);
+    --wallet-border: rgba(124, 92, 255, 0.25);
+    --wallet-shadow: rgba(124, 92, 255, 0.14);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 7),
+.wallet-pink {
+    --wallet-color: #e83e8c;
+    --wallet-soft: rgba(232, 62, 140, 0.10);
+    --wallet-border: rgba(232, 62, 140, 0.24);
+    --wallet-shadow: rgba(232, 62, 140, 0.13);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 8),
+.wallet-slate {
+    --wallet-color: #64748b;
+    --wallet-soft: rgba(100, 116, 139, 0.11);
+    --wallet-border: rgba(100, 116, 139, 0.24);
+    --wallet-shadow: rgba(100, 116, 139, 0.13);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 9),
+.wallet-violet {
+    --wallet-color: #9b51e0;
+    --wallet-soft: rgba(155, 81, 224, 0.11);
+    --wallet-border: rgba(155, 81, 224, 0.25);
+    --wallet-shadow: rgba(155, 81, 224, 0.14);
+}
+
+.dashboard-wallet-preview:nth-child(10n + 10),
+.wallet-cyan {
+    --wallet-color: #2f6df6;
+    --wallet-soft: rgba(47, 109, 246, 0.10);
+    --wallet-border: rgba(47, 109, 246, 0.24);
+    --wallet-shadow: rgba(47, 109, 246, 0.14);
+}
+
+/* ---------- BLOCK 2.9 — Wallets responsive / Wallet responsiveness ---------- */
+
+@media (max-width: 1500px) {
+    .dashboard-wallet-actions .wallet-action-btn {
+        gap: 3px !important;
+        padding: 0 4px !important;
+    }
+
+    .dashboard-wallet-actions .wallet-action-btn span {
+        font-size: 11px !important;
+    }
+
+    .dashboard-wallet-actions .wallet-action-btn strong {
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-wallets-grid {
+        --wallets-visible-count: 3;
+    }
+}
+
+@media (max-width: 900px) {
+    .dashboard-wallets-grid {
+        --wallets-visible-count: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .dashboard-main-wallets-card {
+        padding: 20px 18px 22px !important;
+        border-radius: 22px !important;
+    }
+
+    .dashboard-main-wallets-card .card-header {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .dashboard-wallets-grid {
+        --wallets-visible-count: 1;
+        --wallets-gap: 14px;
+
+        padding: 6px 2px 16px !important;
+    }
+
+    .dashboard-wallet-preview {
+        min-height: 164px !important;
+        padding: 18px 16px 14px !important;
+    }
+}
+
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 3 — DASHBOARD BOTTOM ANALYTICS LAYOUT
+   Controls only the bottom analytics card grid on the Dashboard.
+============================================================================================================================== */
+
+.dashboard-reference-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(340px, 0.9fr) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+
+    margin-top: 0 !important;
+}
+
+/* ---------- BLOCK 3.1 — Dashboard analytics cards ---------- */
+/* Chart tooltip may overflow outside the card. */
+
+.dashboard-reference-layout > .card {
+    --dashboard-card-accent: #1f6bff;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    --dashboard-card-border: #e1ebf8;
+
+    position: relative !important;
+    isolation: isolate !important;
+
+    min-width: 0 !important;
+    min-height: 285px !important;
+    height: auto !important;
+    padding: 18px 20px !important;
+
+    border-color: var(--dashboard-card-border) !important;
+    border-radius: 18px !important;
+    background: var(--dashboard-card-bg) !important;
+
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+
+    overflow: visible !important;
+}
+
+/* ---------- BLOCK 3.2 — Analytics card color system ---------- */
+/* Semantic accents help users recognize blocks without making the dashboard look too colorful.
+   The card backgrounds stay almost white; color is used mainly for the small title accent. */
+
+#dashboardPage .dashboard-reference-layout > .dashboard-income-expense-card {
+    --dashboard-card-accent: #2568ff;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #fbfdff 100%);
+    --dashboard-card-border: #e1ebf8;
+}
+
+#dashboardPage .dashboard-reference-layout > .dashboard-balance-card,
+#dashboardPage .dashboard-reference-layout > .dashboard-activity-card {
+    --dashboard-card-accent: #2f6df6;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #fbfdff 100%);
+    --dashboard-card-border: #e1ebf8;
+}
+
+#dashboardPage .dashboard-reference-layout > .dashboard-recent-operations-card {
+    --dashboard-card-accent: #1f6bff;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #fbfdff 100%);
+    --dashboard-card-border: #e1ebf8;
+}
+
+#dashboardPage .dashboard-reference-layout > .dashboard-category-card {
+    --dashboard-card-accent: #00a870;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #f8fffb 100%);
+    --dashboard-card-border: #dceee6;
+}
+
+#dashboardPage .dashboard-reference-layout > .dashboard-top-expenses-card {
+    --dashboard-card-accent: #ff7a2f;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #fffaf6 100%);
+    --dashboard-card-border: #f2e3d7;
+}
+
+#dashboardPage .dashboard-reference-layout > .dashboard-month-summary-card {
+    --dashboard-card-accent: #8b5cf6;
+    --dashboard-card-title: #06143a;
+    --dashboard-card-bg: linear-gradient(135deg, #ffffff 0%, #fbf8ff 100%);
+    --dashboard-card-border: #e8def8;
+}
+
+/* ---------- BLOCK 3.3 — Analytics card title accents ---------- */
+/* The accent bar keeps titles readable while making each card visually distinct. */
+
+.dashboard-reference-layout > .card .card-header h2,
+.dashboard-recent-operations-header h2 {
+    display: inline-flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+
+    color: var(--dashboard-card-title, #06143a) !important;
+}
+
+.dashboard-reference-layout > .card .card-header h2::before,
+.dashboard-recent-operations-header h2::before {
+    content: "" !important;
+    flex: 0 0 5px !important;
+
+    width: 5px !important;
+    height: 23px !important;
+    margin-top: 1px !important;
+
+    border-radius: 999px !important;
+    background: var(--dashboard-card-accent, #1f6bff) !important;
+    box-shadow: 0 5px 12px color-mix(in srgb, var(--dashboard-card-accent, #1f6bff) 18%, transparent) !important;
+}
+
+.dashboard-income-expense-card,
+.dashboard-balance-card,
+.dashboard-activity-card {
+    min-height: 270px !important;
+    max-height: none;
+}
+
+.dashboard-category-card,
+.dashboard-top-expenses-card {
+    min-height: 332px;
+}
+
+.dashboard-month-summary-card {
+    min-height: 240px;
+}
+
+.dashboard-income-expense-card .card-header h2,
+.dashboard-balance-card .card-header h2 {
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+}
+
+.dashboard-activity-card h2 {
+    font-size: 24px !important;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 4 — CHART CARDS
+   Controls chart containers and chart empty states.
+============================================================================================================================== */
+
+.chart-card {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    height: 220px !important;
+    min-height: 220px !important;
+    padding: 8px 10px;
+
+    border: 1px solid #e6edf7 !important;
+    border-radius: 16px !important;
+    background: rgba(248, 251, 255, 0.86) !important;
+}
+
+.large-chart-card,
+.medium-chart-card {
+    height: 230px;
+}
+
+.dashboard-income-expense-card .chart-card,
+.dashboard-balance-card .chart-card {
+    height: 205px !important;
+    min-height: 205px !important;
+}
+
+.chart-card.is-empty-chart::after {
+    content: attr(data-empty-message);
+    position: absolute;
+    inset: 14px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: var(--radius-sm);
+    background: rgba(247, 251, 255, 0.86);
+
+    color: var(--muted);
+    text-align: center;
+    font-weight: 900;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 5 — COMMON TRANSACTION ROWS / FORM CONSISTENCY
+   Controls shared operation rows and form visual consistency.
+============================================================================================================================== */
+
+/* ---------- BLOCK 5.1 — Common list rows ---------- */
+
+.dashboard-recent-list li,
+#transactionList li,
+#transferList li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 48px;
+    padding: 8px 0;
+
+    border-width: 0 0 1px 0;
+    border-color: #edf2fa !important;
+    border-radius: 0;
+    background: transparent;
+}
+
+.dashboard-recent-list li:last-child,
+#transactionList li:last-child,
+#transferList li:last-child {
+    border-bottom: 0;
+}
+
+/* ---------- BLOCK 5.2 — Transaction chips ---------- */
+
+.transaction-type,
+.transaction-category,
+.transaction-account {
+    border-color: #dfe8f6 !important;
+    background: #f8fbff !important;
+}
+
+/* ---------- BLOCK 5.3 — Form radius consistency ---------- */
+
+.transaction-form input,
+.transaction-form select,
+.transaction-form textarea,
+.filter-row input,
+.filter-row select,
+.transaction-filters-grid input,
+.transaction-filters-grid select {
+    border-radius: 12px;
+}
+
+.transaction-form button[type="submit"] {
+    border-radius: 12px;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 6 — RECENT OPERATIONS CARD
+   Controls only the "Recent operations" card on the Dashboard.
+============================================================================================================================== */
+
+/* ---------- BLOCK 6.1 — Recent operations container ---------- */
+
+.dashboard-recent-operations-card {
+    min-height: 285px !important;
+    padding: 18px 18px 16px !important;
+
+    border: 1px solid var(--dashboard-card-border, #e6edf7) !important;
+    border-radius: 18px !important;
+    background: var(--dashboard-card-bg, #ffffff) !important;
+
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden !important;
+}
+
+/* ---------- BLOCK 6.2 — Recent operations header ---------- */
+
+.dashboard-recent-operations-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+
+    margin-bottom: 14px !important;
+}
+
+.dashboard-recent-operations-header h2 {
+    margin: 0 !important;
+    max-width: 185px !important;
+
+    color: var(--dashboard-card-title, #06143a) !important;
+    font-size: 27px !important;
+    line-height: 0.95 !important;
+    font-weight: 950;
+    letter-spacing: -0.035em !important;
+}
+
+.dashboard-recent-operations-link {
+    flex: 0 0 auto !important;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 30px;
+    margin-top: 6px !important;
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: #1f6bff;
+    font-size: 12px !important;
+    font-weight: 900;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* ---------- BLOCK 6.3 — Recent operations list ---------- */
+
+.dashboard-recent-operations-list {
+    display: grid;
+    gap: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+    overflow: hidden !important;
+}
+
+/* ---------- BLOCK 6.4 — Recent operation row ---------- */
+
+.dashboard-operation-row {
+    display: grid !important;
+    grid-template-columns: 28px 86px minmax(78px, 1fr) minmax(82px, 0.9fr) 58px !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+
+    min-height: 37px !important;
+    padding: 5px 0 !important;
+
+    border-bottom: 1px solid #edf2fa !important;
+    background: transparent;
+}
+
+.dashboard-operation-row:last-child {
+    border-bottom: none;
+}
+
+.dashboard-operation-icon {
+    display: grid;
+    place-items: center;
+
+    width: 26px !important;
+    height: 26px !important;
+
+    border-radius: 50%;
+
+    color: #1f6bff;
+    font-size: 12px !important;
+    font-weight: 950;
+}
+
+.dashboard-operation-amount {
+    font-size: 11px !important;
+    line-height: 1;
+    font-weight: 950 !important;
+    white-space: nowrap;
+}
+
+.dashboard-operation-title {
+    min-width: 0;
+    overflow: hidden;
+
+    color: #06143a;
+    font-size: 11px !important;
+    line-height: 1.2;
+    font-weight: 950 !important;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-operation-wallet {
+    min-width: 0;
+    max-width: 95px !important;
+    overflow: hidden;
+
+    color: #5d6d8e;
+    font-size: 10px !important;
+    line-height: 1.2;
+    font-weight: 800 !important;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-operation-date {
+    min-width: 52px !important;
+    max-width: 58px !important;
+
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+
+    color: #5d6d8e;
+    font-size: 10px !important;
+    line-height: 1.2;
+    font-weight: 800 !important;
+    text-align: right !important;
+}
+
+.dashboard-operation-amount,
+.dashboard-operation-title,
+.dashboard-operation-wallet {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* ---------- BLOCK 6.5 — Recent operation colors ---------- */
+
+.dashboard-operation-amount.positive {
+    color: #00a870;
+}
+
+.dashboard-operation-amount.negative {
+    color: #ff2638;
+}
+
+.dashboard-operation-icon-salary,
+.dashboard-operation-icon-freelance,
+.dashboard-operation-icon-gift {
+    background: #e8f8f0;
+    color: #00a870;
+}
+
+.dashboard-operation-icon-food {
+    background: #f1edff;
+    color: #7c5cff;
+}
+
+.dashboard-operation-icon-rent {
+    background: #fff0e8;
+    color: #f97316;
+}
+
+.dashboard-operation-icon-shopping {
+    background: #ffe4ef;
+    color: #ec4899;
+}
+
+.dashboard-operation-icon-transport {
+    background: #eaf3ff;
+    color: #1f6bff;
+}
+
+.dashboard-operation-icon-health {
+    background: #fff0f2;
+    color: #ff2638;
+}
+
+.dashboard-operation-icon-entertainment {
+    background: #f2eafe;
+    color: #7c5cff;
+}
+
+.dashboard-operation-icon-education {
+    background: #eaf3ff;
+    color: #1f6bff;
+}
+
+.dashboard-operation-icon-subscription {
+    background: #f2eafe;
+    color: #7c5cff;
+}
+
+.dashboard-operation-icon-other {
+    background: #fff3d8;
+    color: #f6a51c;
+}
+
+/* ---------- BLOCK 6.6 — Recent operations empty text ---------- */
+
+.dashboard-recent-empty {
+    padding: 12px 0;
+
+    color: #5d6d8e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 7 — MONTH SUMMARY CARD
+   Controls only the bottom monthly summary card.
+============================================================================================================================== */
+
+.dashboard-month-summary-card {
+    display: flex !important;
+    flex-direction: column !important;
+
+    min-height: 300px !important;
+    padding: 18px 20px !important;
+
+    border-color: var(--dashboard-card-border, #e6edf7) !important;
+    background: var(--dashboard-card-bg, #ffffff) !important;
+
+    overflow: hidden !important;
+}
+
+.dashboard-month-summary-card .card-header {
+    margin-bottom: 14px !important;
+}
+
+.dashboard-month-summary-card .card-header h2 {
+    color: var(--dashboard-card-title, #06143a) !important;
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    font-weight: 950 !important;
+}
+
+/* ---------- BLOCK 7.1 — Month summary rows ---------- */
+
+.monthly-summary-box {
+    display: grid !important;
+    gap: 0 !important;
+}
+
+.monthly-summary-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+
+    min-height: 42px !important;
+    padding: 10px 0 !important;
+
+    border: 0 !important;
+    border-bottom: 1px solid #edf2fa !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+.monthly-summary-item:last-child {
+    border-bottom: 0 !important;
+}
+
+.monthly-summary-item span {
+    color: #5d6d8e !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.monthly-summary-item strong {
+    color: #06143a !important;
+    font-size: 13px !important;
+    font-weight: 950 !important;
+    white-space: nowrap !important;
+}
+
+/* ---------- BLOCK 7.2 — Money left box ---------- */
+
+.money-left-box {
+    margin-top: auto !important;
+}
+
+.money-left-card {
+    display: grid !important;
+    gap: 8px !important;
+
+    margin-top: 16px !important;
+    padding: 16px !important;
+
+    border: 0 !important;
+    border-radius: 16px !important;
+    background: #e8f8f0 !important;
+}
+
+.money-left-card span {
+    color: #00a870 !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.money-left-card strong {
+    color: #00a870 !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    white-space: nowrap !important;
+}
+
+/* ---------- BLOCK 7.3 — Money left states ---------- */
+
+.money-left-card.negative-money-left {
+    background: #fff0f2 !important;
+}
+
+.money-left-card.negative-money-left span,
+.money-left-card.negative-money-left strong {
+    color: #ff2638 !important;
+}
+
+.money-left-card.neutral-money-left {
+    background: #e8eef7 !important;
+}
+
+.money-left-card.neutral-money-left span,
+.money-left-card.neutral-money-left strong {
+    color: #64748b !important;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 8 — CATEGORY ANALYTICS CARD
+   Controls only the expense category analytics card.
+============================================================================================================================== */
+
+/* ---------- BLOCK 8.1 — Category card container ---------- */
+/* Tooltip may overflow outside the card. */
+
+.dashboard-category-card {
+    display: flex !important;
+    flex-direction: column !important;
+
+    min-height: 300px !important;
+    max-height: 300px !important;
+    padding: 18px 20px !important;
+
+    border-color: var(--dashboard-card-border, #e6edf7) !important;
+    background: var(--dashboard-card-bg, #ffffff) !important;
+
+    overflow: visible !important;
+}
+
+.dashboard-category-card .card-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 6px !important;
+}
+
+.dashboard-category-card .card-header h2 {
+    color: var(--dashboard-card-title, #06143a) !important;
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    font-weight: 950 !important;
+}
+
+/* ---------- BLOCK 8.2 — Category layout ---------- */
+/* Tooltip may appear above the layout. */
+
+.dashboard-category-layout {
+    display: grid !important;
+    grid-template-columns: 135px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 6px !important;
+
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+
+    position: relative !important;
+
+    overflow: visible !important;
+    isolation: isolate !important;
+}
+
+/* ---------- BLOCK 8.3 — Category chart / Category chart ---------- */
+
+.dashboard-category-chart-box {
+    position: relative !important;
+
+    z-index: 20 !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 130px !important;
+    height: 130px !important;
+    min-width: 130px !important;
+
+    padding: 4px !important;
+
+    overflow: visible !important;
+
+    transform: translateX(-4px);
+}
+
+.dashboard-category-chart-box canvas {
+    width: 124px !important;
+    height: 124px !important;
+}
+
+/* ---------- BLOCK 8.4 — Category list ---------- */
+
+.dashboard-category-list {
+    display: grid !important;
+    gap: 8px !important;
+    align-content: start !important;
+
+    min-width: 0 !important;
+    max-height: 178px !important;
+
+    padding-right: 12px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    box-sizing: border-box !important;
+}
+
+.dashboard-category-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dashboard-category-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dashboard-category-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #d4e0f2;
+}
+
+.dashboard-category-list::-webkit-scrollbar-thumb:hover {
+    background: #b9c8df;
+}
+
+/* ---------- BLOCK 8.5 — Category row / Category row ---------- */
+
+.dashboard-category-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 24px !important;
+
+    box-sizing: border-box !important;
+}
+
+.dashboard-category-dot {
+    width: 8px !important;
+    height: 8px !important;
+
+    border-radius: 50% !important;
+    background: var(--category-color, #1f6bff) !important;
+}
+
+.dashboard-category-name {
+    flex: 1 1 auto !important;
+
+    min-width: 0 !important;
+    overflow: hidden !important;
+
+    color: #06143a !important;
+    font-size: 12px !important;
+    line-height: 1.1 !important;
+    font-weight: 950 !important;
+
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+.dashboard-category-amount {
+    flex: 0 0 auto !important;
+
+    min-width: 92px !important;
+
+    overflow: visible !important;
+
+    color: #06143a !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+
+    text-align: right !important;
+    white-space: nowrap !important;
+
+    margin-left: auto !important;
+}
+
+
+/* ---------- BLOCK 8.6 — Category total ---------- */
+
+.dashboard-category-total {
+    flex: 0 0 auto !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+
+    margin-top: 10px !important;
+    padding-top: 12px !important;
+
+    border-top: 1px solid #edf2fa !important;
+}
+
+.dashboard-category-total span {
+    color: #5d6d8e !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    font-weight: 900 !important;
+}
+
+.dashboard-category-total strong {
+    color: #06143a !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    white-space: nowrap !important;
+}
+
+/* ---------- BLOCK 8.7 — External chart tooltip / External chart tooltip ---------- */
+/* This tooltip is created in dashboard.js as #dashboardChartTooltip and stays above the full layout. */
+
+#dashboardChartTooltip {
+    position: fixed !important;
+    z-index: 999999 !important;
+
+    min-width: 180px !important;
+    max-width: 260px !important;
+    padding: 14px 16px !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 18px !important;
+    background: rgba(5, 18, 45, 0.96) !important;
+
+    color: #ffffff !important;
+
+    box-shadow:
+            0 18px 44px rgba(0, 0, 0, 0.32),
+            0 4px 14px rgba(15, 23, 42, 0.28) !important;
+
+    backdrop-filter: blur(10px) !important;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none !important;
+
+    transform: translateY(-50%) !important;
+
+    transition:
+            opacity 0.14s ease,
+            transform 0.14s ease,
+            visibility 0.14s ease !important;
+}
+
+.dashboard-chart-tooltip-title {
+    margin-bottom: 6px !important;
+
+    color: #ffffff !important;
+    font-size: 15px !important;
+    line-height: 1.15 !important;
+    font-weight: 950 !important;
+
+    white-space: nowrap !important;
+}
+
+.dashboard-chart-tooltip-value {
+    color: #dbe7ff !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    font-weight: 850 !important;
+
+    white-space: nowrap !important;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 9 — TOP EXPENSES CARD
+   Controls only the "Top expenses" card.
+============================================================================================================================== */
+
+/* ---------- BLOCK 9.1 — Top expenses container ---------- */
+
+.dashboard-top-expenses-card {
+    display: flex !important;
+    flex-direction: column !important;
+
+    min-height: 300px !important;
+    max-height: 300px !important;
+    padding: 18px 20px !important;
+
+    border-color: var(--dashboard-card-border, #e6edf7) !important;
+    background: var(--dashboard-card-bg, #ffffff) !important;
+
+    overflow: hidden !important;
+}
+
+.dashboard-top-expenses-card .card-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 14px !important;
+}
+
+.dashboard-top-expenses-card .card-header h2 {
+    color: var(--dashboard-card-title, #06143a) !important;
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    font-weight: 950 !important;
+}
+
+.dashboard-top-expenses-card .dashboard-link-btn {
+    min-height: 42px !important;
+    padding: 0 18px !important;
+
+    border: 1px solid #d7e3f3 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+
+    color: #1f6bff !important;
+    font-size: 14px !important;
+    font-weight: 950 !important;
+}
+
+/* ---------- BLOCK 9.2 — Top expenses list ---------- */
+
+.dashboard-top-expenses-list {
+    display: grid !important;
+    gap: 12px !important;
+
+    min-height: 0 !important;
+    max-height: 220px !important;
+    padding-right: 8px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+.dashboard-top-expenses-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dashboard-top-expenses-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dashboard-top-expenses-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #d4e0f2;
+}
+
+.dashboard-top-expenses-list::-webkit-scrollbar-thumb:hover {
+    background: #b9c8df;
+}
+
+/* ---------- BLOCK 9.3 — Top expense row ---------- */
+
+.dashboard-top-expense-row {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) auto !important;
+    grid-template-areas:
+        "icon name amount"
+        "icon bar amount";
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 6px !important;
+
+    min-width: 0 !important;
+    min-height: 42px !important;
+}
+
+.dashboard-top-expense-icon {
+    grid-area: icon;
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 30px !important;
+    height: 30px !important;
+
+    border-radius: 9px !important;
+    background: #f3f7ff !important;
+
+    font-size: 17px !important;
+    line-height: 1 !important;
+}
+
+.dashboard-top-expense-name {
+    grid-area: name;
+
+    min-width: 0 !important;
+    overflow: hidden !important;
+
+    color: #06143a !important;
+    font-size: 13px !important;
+    line-height: 1.1 !important;
+    font-weight: 950 !important;
+
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.dashboard-top-expense-amount {
+    grid-area: amount;
+
+    max-width: 150px !important;
+    overflow: hidden !important;
+
+    color: #06143a !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+
+    text-align: right !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* ---------- BLOCK 9.4 — Top expense bar ---------- */
+
+.dashboard-top-expense-bar {
+    grid-area: bar;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 7px !important;
+    overflow: hidden !important;
+
+    border-radius: 999px !important;
+    background: #edf4ff !important;
+}
+
+.dashboard-top-expense-bar i {
+    display: block !important;
+
+    height: 100% !important;
+    min-width: 6% !important;
+
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, #2f6df6, #16b981) !important;
+}
+
+/* ---------- BLOCK 9.5 — Top expenses empty ---------- */
+
+.dashboard-top-expenses-empty {
+    padding: 10px 0 !important;
+
+    color: #5d6d8e !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+/* ---------- BLOCK 9.6 — Top expenses month menu ---------- */
+
+.top-expenses-period-wrapper {
+    position: relative;
+}
+
+.top-expenses-month-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+
+    width: 190px;
+    max-height: 260px;
+    overflow-y: auto;
+
+    padding: 8px;
+    border: 1px solid rgba(126, 148, 180, 0.22);
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
+}
+
+.top-expenses-month-menu.is-hidden {
+    display: none;
+}
+
+.top-expenses-month-menu button {
+    width: 100%;
+    padding: 10px 12px;
+
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+
+    color: #061439;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.top-expenses-month-menu button:hover {
+    background: #f2f6ff;
+}
+
+.top-expenses-month-menu button.active {
+    background: #2f6df6;
+    color: #ffffff;
+}
+
+.daily-balance-date-input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 10 — EMPTY STATES
+   Controls only card empty states:
+   - no categories
+   - no top expenses
+   - no recent operations
+============================================================================================================================== */
+
+/* ---------- BLOCK 10.1 — Category and top expenses empty state ---------- */
+
+.dashboard-category-card:has(#categoryAnalyticsList > p),
+.dashboard-top-expenses-card:has(.dashboard-top-expenses-empty) {
+    position: relative !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.dashboard-category-card:has(#categoryAnalyticsList > p) .dashboard-category-chart-box,
+.dashboard-category-card:has(#categoryAnalyticsList > p) .dashboard-category-total {
+    display: none !important;
+}
+
+.dashboard-category-card:has(#categoryAnalyticsList > p) .dashboard-category-layout {
+    display: block !important;
+
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
+
+.dashboard-category-card:has(#categoryAnalyticsList > p) .dashboard-category-list {
+    display: block !important;
+
+    width: 100% !important;
+    max-height: none !important;
+    padding-right: 0 !important;
+
+    overflow: visible !important;
+}
+
+#categoryAnalyticsList > p,
+.dashboard-top-expenses-empty {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+
+    width: max-content !important;
+    max-width: calc(100% - 40px) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    color: #5d6d8e !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+}
+
+.dashboard-top-expenses-card:has(.dashboard-top-expenses-empty) .dashboard-top-expenses-list {
+    display: block !important;
+
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+}
+
+/* ---------- BLOCK 10.2 — Recent operations empty state ---------- */
+
+.dashboard-recent-operations-card:has(#dashboardRecentTransactions .dashboard-recent-empty) {
+    position: relative !important;
+}
+
+.dashboard-recent-operations-card:has(#dashboardRecentTransactions .dashboard-recent-empty) #dashboardRecentTransactions {
+    display: block !important;
+
+    min-height: 220px !important;
+
+    overflow: visible !important;
+}
+
+.dashboard-recent-operations-card #dashboardRecentTransactions .dashboard-recent-empty {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+
+    display: block !important;
+
+    width: max-content !important;
+    max-width: calc(100% - 40px) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0 !important;
+    background: transparent !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    color: #5d6d8e !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 11 — RESPONSIVE
+   Controls only Dashboard responsiveness for smaller screens.
+============================================================================================================================== */
+
+/* ---------- BLOCK 11.1 — Tablet / narrow desktop ---------- */
+
+@media (max-width: 980px) {
+    .dashboard-reference-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dashboard-income-expense-card .chart-card,
+    .dashboard-balance-card .chart-card {
+        height: 220px !important;
+        min-height: 220px !important;
+    }
+}
+
+/* ---------- BLOCK 11.2 — Mobile ---------- */
+
+@media (max-width: 720px) {
+    .dashboard-recent-operations-card {
+        padding: 18px !important;
+    }
+
+    .dashboard-recent-operations-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dashboard-recent-operations-header h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-operation-row {
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "icon title date"
+            "icon wallet amount";
+
+        row-gap: 5px;
+        min-height: 58px;
+    }
+
+    .dashboard-operation-icon {
+        grid-area: icon;
+    }
+
+    .dashboard-operation-title {
+        grid-area: title;
+    }
+
+    .dashboard-operation-wallet {
+        grid-area: wallet;
+    }
+
+    .dashboard-operation-date {
+        grid-area: date;
+    }
+
+    .dashboard-operation-amount {
+        grid-area: amount;
+    }
+
+    .dashboard-category-card {
+        max-height: none !important;
+    }
+
+    .dashboard-category-layout {
+        grid-template-columns: 1fr !important;
+        justify-items: center !important;
+        gap: 12px !important;
+
+        overflow: visible !important;
+    }
+
+    .dashboard-category-chart-box {
+        transform: none !important;
+    }
+
+    .dashboard-category-chart-box,
+    .dashboard-category-chart-box canvas {
+        width: 175px !important;
+        height: 175px !important;
+        min-width: 175px !important;
+    }
+
+    .dashboard-category-list {
+        width: 100% !important;
+        max-height: 170px !important;
+    }
+
+    .dashboard-category-row {
+        grid-template-columns: 10px minmax(0, 1fr) minmax(78px, auto) 34px !important;
+    }
+
+    .dashboard-top-expenses-card {
+        max-height: none !important;
+    }
+
+    .dashboard-top-expenses-list {
+        max-height: 220px !important;
+    }
+
+    .dashboard-top-expense-row {
+        grid-template-columns: 34px minmax(0, 1fr) !important;
+        grid-template-areas:
+            "icon name"
+            "icon amount"
+            "icon bar";
+    }
+
+    .dashboard-top-expense-amount {
+        max-width: none !important;
+        text-align: left !important;
+    }
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 12 — CUSTOM DASHBOARD CALENDAR
+   Custom calendar for the "Balance for 30 days" chart.
+============================================================================================================================== */
+
+.dashboard-balance-calendar {
+    position: absolute !important;
+    z-index: 9999 !important;
+
+    width: 330px !important;
+    padding: 18px !important;
+
+    border: 1px solid #dbe7f7 !important;
+    border-radius: 22px !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+
+    box-shadow:
+            0 24px 60px rgba(15, 23, 42, 0.18),
+            0 8px 20px rgba(15, 23, 42, 0.08) !important;
+
+    backdrop-filter: blur(14px) !important;
+}
+
+.dashboard-calendar-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+
+    margin-bottom: 16px !important;
+}
+
+.dashboard-calendar-header strong {
+    color: #06143a !important;
+    font-size: 18px !important;
+    font-weight: 950 !important;
+}
+
+.dashboard-calendar-nav {
+    display: grid !important;
+    place-items: center !important;
+
+    width: 38px !important;
+    height: 38px !important;
+
+    border: 1px solid #dbe7f7 !important;
+    border-radius: 12px !important;
+    background: #f7fbff !important;
+
+    color: #1f6bff !important;
+    font-size: 24px !important;
+    font-weight: 900 !important;
+
+    cursor: pointer !important;
+}
+
+.dashboard-calendar-nav:hover {
+    background: #eaf3ff !important;
+}
+
+.dashboard-calendar-weekdays {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 6px !important;
+
+    margin-bottom: 8px !important;
+}
+
+.dashboard-calendar-weekdays span {
+    color: #7b8ca8 !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+}
+
+.dashboard-calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr) !important;
+    gap: 6px !important;
+}
+
+.dashboard-calendar-day {
+    display: grid !important;
+    place-items: center !important;
+
+    width: 100% !important;
+    height: 38px !important;
+
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+
+    color: #06143a !important;
+    font-size: 14px !important;
+    font-weight: 850 !important;
+
+    cursor: pointer !important;
+}
+
+.dashboard-calendar-day:hover {
+    background: #edf5ff !important;
+    border-color: #cfe0ff !important;
+    color: #1f6bff !important;
+}
+
+.dashboard-calendar-day.is-empty {
+    cursor: default !important;
+    opacity: 0 !important;
+}
+
+.dashboard-calendar-day.is-today {
+    border-color: #9fc0ff !important;
+    background: #f2f7ff !important;
+    color: #1f6bff !important;
+}
+
+.dashboard-calendar-day.is-selected {
+    background: #1f6bff !important;
+    border-color: #1f6bff !important;
+    color: #ffffff !important;
+
+    box-shadow: 0 8px 18px rgba(31, 107, 255, 0.28) !important;
+}
+
+.dashboard-calendar-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+
+    margin-top: 16px !important;
+    padding-top: 14px !important;
+
+    border-top: 1px solid #edf2fa !important;
+}
+
+.dashboard-calendar-footer button {
+    height: 38px !important;
+    padding: 0 14px !important;
+
+    border: 1px solid #dbe7f7 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+
+    color: #1f6bff !important;
+    font-size: 13px !important;
+    font-weight: 950 !important;
+
+    cursor: pointer !important;
+}
+
+.dashboard-calendar-footer button:hover {
+    background: #edf5ff !important;
+}
+
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 13 — DASHBOARD DESKTOP ONLY FIX
+   Controls only large desktop screens.
+   Does not affect notebook screens.
+============================================================================================================================== */
+
+@media (min-width: 1501px) {
+
+    /* ---------- Page width / Limits page width on desktop. ---------- */
+
+    #dashboardPage {
+        max-width: 1540px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+
+    /* ---------- KPI cards / Prevents top cards from stretching too much. ---------- */
+
+    #dashboardPage .dashboard-kpi-grid {
+        grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+    }
+
+    #dashboardPage .summary-card {
+        min-height: 168px !important;
+        border-radius: 22px !important;
+    }
+
+    #dashboardPage .summary-card-content {
+        padding: 24px 22px 20px !important;
+    }
+
+    #dashboardPage .summary-card-head {
+        grid-template-columns: minmax(0, 1fr) 64px !important;
+    }
+
+    #dashboardPage .summary-card-icon {
+        width: 64px !important;
+        height: 64px !important;
+        border-radius: 20px !important;
+        font-size: 26px !important;
+    }
+
+    #dashboardPage .summary-card-value {
+        font-size: clamp(26px, 1.45vw, 34px) !important;
+    }
+
+
+    /* ---------- Wallets / Makes wallet cards denser on desktop. ---------- */
+
+    #dashboardPage .dashboard-main-wallets-card {
+        padding: 24px 28px 26px !important;
+    }
+
+    #dashboardPage .dashboard-wallets-grid {
+        --wallets-visible-count: 4;
+        --wallets-gap: 20px;
+    }
+
+    #dashboardPage .dashboard-wallet-preview {
+        min-height: 164px !important;
+        padding: 20px 16px 16px !important;
+    }
+
+
+    /* ---------- Bottom analytics / Prevents bottom analytics from looking too stretched. ---------- */
+
+    #dashboardPage .dashboard-reference-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(360px, 0.9fr) !important;
+        gap: 18px !important;
+    }
+
+    #dashboardPage .dashboard-reference-layout > .card {
+        min-height: 300px !important;
+        padding: 20px 22px !important;
+        border-radius: 20px !important;
+    }
+
+    #dashboardPage .chart-card {
+        height: 220px !important;
+        min-height: 220px !important;
+    }
+}

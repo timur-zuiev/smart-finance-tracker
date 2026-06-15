@@ -1,0 +1,4603 @@
+﻿/* ==============================================================================================================================
+   PLANNING.CSS
+   Planning page styles for Smart Finance Tracker.
+
+   Responsibilities:
+   1. Style the Planning page layout, header and KPI cards
+   2. Style goals, budgets, recurring payments and monthly result cards
+   3. Style quick-add actions, empty states and custom modals
+   4. Style custom dropdowns, dialogs and list modals
+   5. Provide Planning-specific responsive rules
+============================================================================================================================== */
+
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 01 — ROOT VARIABLES
+   Page base variables: colors, radii, shadows and default values.
+============================================================================================================================== */
+
+body[data-page="planningPage"] {
+    /* ---------- BLOCK 01.1 — PAGE COLORS ---------- */
+    --planning-card: #ffffff;
+    --planning-soft: #f8fbff;
+    --planning-result-bg: linear-gradient(135deg, #f7f2ff 0%, #eef6ff 55%, #f2fff8 100%);
+    --planning-quick-bg: linear-gradient(135deg, #f7fbff 0%, #eef5ff 100%);
+    --planning-inner-card: rgba(255, 255, 255, 0.88);
+    --planning-line: #dbe7f7;
+    --planning-line-soft: #e8f0fb;
+
+    --planning-text: #07183f;
+    --planning-muted: #647294;
+    --planning-muted-dark: #405071;
+
+    --planning-blue: #2568ff;
+    --planning-blue-dark: #1557e8;
+    --planning-green: #00a96b;
+    --planning-red: #ff3158;
+    --planning-purple: #8b5cf6;
+    --planning-orange: #f59e0b;
+
+    /* ---------- BLOCK 01.2 — RADIUS SYSTEM ---------- */
+    --planning-radius-xl: 24px;
+    --planning-radius-lg: 18px;
+    --planning-radius-md: 14px;
+    --planning-radius-sm: 10px;
+
+    /* ---------- BLOCK 01.3 — SHADOW SYSTEM ---------- */
+    --planning-shadow: 0 14px 34px rgba(31, 84, 158, 0.08);
+    --planning-shadow-soft: 0 8px 22px rgba(31, 84, 158, 0.055);
+
+    /* ---------- BLOCK 01.4 — KPI / BUDGET DEFAULTS ---------- */
+    --plan-progress: 0%;
+    --budget-color: #2568ff;
+
+    /* ---------- BLOCK 01.5 — GOALS DEFAULT THEME ---------- */
+    /* These values are used as defaults.
+       Each goal later receives its own color through JS:
+       li.style.setProperty("--goal-color", theme.color);
+       li.style.setProperty("--goal-soft", theme.soft);
+    */
+    --goal-color: #00a96b;
+    --goal-soft: #e8fbf1;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 02 — PAGE LAYOUT / SHARED ELEMENTS
+   Page width, main grids, cards, buttons and responsive rules.
+============================================================================================================================== */
+
+/* ---------- BLOCK 02.1 — PAGE CONTAINER ---------- */
+body[data-page="planningPage"] #planningPage {
+    display: grid;
+    gap: 18px;
+
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+/* ---------- BLOCK 02.2 — MAIN PAGE GRIDS ---------- */
+body[data-page="planningPage"] .planning-main-grid,
+body[data-page="planningPage"] .planning-work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+}
+
+body[data-page="planningPage"] .planning-main-grid {
+    align-items: start;
+}
+
+body[data-page="planningPage"] .planning-work-grid {
+    align-items: start;
+}
+
+body[data-page="planningPage"] .planning-work-grid.has-quick-add-right {
+    align-items: stretch;
+}
+
+body[data-page="planningPage"] .planning-work-grid.has-quick-add-right .planning-calendar-card {
+    height: 100%;
+}
+
+
+/* ==================================================
+   BLOCK 02.3 — LAYOUT STATE: ONLY ONE PAYMENT
+   State when the calendar contains exactly one payment:
+   stretch "Monthly result" to match the "Payment calendar" height.
+================================================== */
+
+body[data-page="planningPage"] .planning-work-grid:has(.planning-payment-list > li:only-child):not(.has-quick-add-right) {
+    align-items: stretch;
+}
+
+body[data-page="planningPage"] .planning-work-grid:has(.planning-payment-list > li:only-child):not(.has-quick-add-right) .planning-right-stack {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+body[data-page="planningPage"] .planning-work-grid:has(.planning-payment-list > li:only-child):not(.has-quick-add-right) .planning-result-card {
+    flex: 1;
+    height: auto;
+}
+
+/* ---------- BLOCK 02.4 — RIGHT STACK / QUICK ADD SLOTS ---------- */
+/* Right column: Monthly result + Quick add when there are 2+ payments. */
+body[data-page="planningPage"] .planning-right-stack {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-quick-add-default-slot,
+body[data-page="planningPage"] .planning-quick-add-right-slot {
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-quick-add-default-slot:empty,
+body[data-page="planningPage"] .planning-quick-add-right-slot:empty {
+    display: none;
+}
+
+/* ---------- BLOCK 02.5 — MAIN GRID BALANCE STATE ---------- */
+/* Cards in the main grid should not stretch to match the neighboring block height. */
+body[data-page="planningPage"] .planning-main-grid {
+    align-items: start;
+}
+
+/* Cards stretch only when JavaScript adds the dedicated class. */
+body[data-page="planningPage"] .planning-main-grid.is-balanced {
+    align-items: stretch;
+}
+
+/* ---------- BLOCK 02.6 — SHARED CARD BASE ---------- */
+body[data-page="planningPage"] .planning-kpi-card,
+body[data-page="planningPage"] .planning-goals-card,
+body[data-page="planningPage"] .planning-budget-card,
+body[data-page="planningPage"] .planning-calendar-card,
+body[data-page="planningPage"] .planning-result-card,
+body[data-page="planningPage"] .planning-quick-add-card {
+    min-width: 0;
+
+    border: 1px solid var(--planning-line);
+    border-radius: var(--planning-radius-xl);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--planning-shadow-soft);
+}
+
+body[data-page="planningPage"] .planning-goals-card,
+body[data-page="planningPage"] .planning-budget-card,
+body[data-page="planningPage"] .planning-calendar-card,
+body[data-page="planningPage"] .planning-result-card,
+body[data-page="planningPage"] .planning-quick-add-card {
+    padding: 20px;
+
+    border: 1px solid #d9e7f8;
+    border-radius: 24px;
+    background: var(--planning-quick-bg);
+    box-shadow: 0 14px 30px rgba(31, 84, 158, 0.06);
+}
+
+/* ---------- BLOCK 02.7 — SHARED HEADERS ---------- */
+body[data-page="planningPage"] .card-header-row,
+body[data-page="planningPage"] .planning-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+body[data-page="planningPage"] .card-header h2,
+body[data-page="planningPage"] .planning-modal-header h2 {
+    margin: 0;
+
+    color: var(--planning-text);
+    font-size: clamp(20px, 1.8vw, 27px);
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -0.035em;
+}
+
+/* ---------- BLOCK 02.8 — SHARED BUTTON GROUPS ---------- */
+body[data-page="planningPage"] .planning-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+body[data-page="planningPage"] .planning-header-secondary,
+body[data-page="planningPage"] .dashboard-link-btn,
+body[data-page="planningPage"] .planning-primary-btn,
+body[data-page="planningPage"] .planning-add-mini-btn {
+    min-height: 42px;
+    padding: 0 15px;
+
+    border-radius: var(--planning-radius-md);
+    font-size: 13px;
+    font-weight: 950;
+    white-space: nowrap;
+}
+
+body[data-page="planningPage"] .planning-header-secondary,
+body[data-page="planningPage"] .dashboard-link-btn {
+    border: 1px solid var(--planning-line);
+    background: #ffffff;
+    color: var(--planning-blue);
+    box-shadow: none;
+}
+
+body[data-page="planningPage"] .planning-primary-btn,
+body[data-page="planningPage"] .planning-add-mini-btn {
+    border: 1px solid var(--planning-blue);
+    background: var(--planning-blue);
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.18);
+}
+
+body[data-page="planningPage"] .planning-header-secondary:hover,
+body[data-page="planningPage"] .dashboard-link-btn:hover {
+    background: #eef5ff;
+}
+
+body[data-page="planningPage"] .planning-primary-btn:hover,
+body[data-page="planningPage"] .planning-add-mini-btn:hover {
+    background: var(--planning-blue-dark);
+}
+
+body[data-page="planningPage"] .income-amount,
+body[data-page="planningPage"] .positive {
+    color: var(--planning-green) !important;
+}
+
+body[data-page="planningPage"] .neutral-amount {
+    color: var(--planning-text) !important;
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .neutral-amount {
+    color: #07183f !important;
+}
+
+body[data-page="planningPage"] .expense-amount,
+body[data-page="planningPage"] .negative {
+    color: var(--planning-red) !important;
+}
+
+/* ---------- BLOCK 02.9 — PAGE LAYOUT ADAPTIVE ---------- */
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] #planningPage {
+        max-width: 100%;
+        gap: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-main-grid,
+    body[data-page="planningPage"] .planning-work-grid {
+        gap: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-calendar-card,
+    body[data-page="planningPage"] .planning-result-card,
+    body[data-page="planningPage"] .planning-quick-add-card {
+        padding: 18px;
+    }
+
+    body[data-page="planningPage"] .card-header h2,
+    body[data-page="planningPage"] .planning-modal-header h2 {
+        font-size: clamp(20px, 1.5vw, 25px);
+    }
+
+    body[data-page="planningPage"] .planning-header-secondary,
+    body[data-page="planningPage"] .dashboard-link-btn,
+    body[data-page="planningPage"] .planning-primary-btn,
+    body[data-page="planningPage"] .planning-add-mini-btn {
+        min-height: 40px;
+        padding: 0 13px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 1100px) {
+    body[data-page="planningPage"] .planning-main-grid,
+    body[data-page="planningPage"] .planning-work-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] #planningPage {
+        gap: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-goals-card,
+    body[data-page="planningPage"] .planning-budget-card,
+    body[data-page="planningPage"] .planning-calendar-card,
+    body[data-page="planningPage"] .planning-result-card,
+    body[data-page="planningPage"] .planning-quick-add-card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    body[data-page="planningPage"] .card-header-row,
+    body[data-page="planningPage"] .planning-modal-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body[data-page="planningPage"] .planning-card-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    body[data-page="planningPage"] .planning-card-actions .dashboard-link-btn,
+    body[data-page="planningPage"] .planning-card-actions .planning-add-mini-btn {
+        flex: 1;
+    }
+}
+
+/* ---------- BLOCK 02.10 — LARGE DESKTOP ADAPTIVE ---------- */
+/* Desktop screens get more space, but the main layout stays readable and stable. */
+@media (min-width: 1600px) {
+    body[data-page="planningPage"] #planningPage {
+        max-width: 1620px;
+        gap: 22px;
+    }
+
+    body[data-page="planningPage"] .planning-top-row {
+        grid-template-columns: minmax(380px, 0.65fr) minmax(0, 2fr);
+        gap: 34px;
+    }
+
+    body[data-page="planningPage"] .planning-main-grid,
+    body[data-page="planningPage"] .planning-work-grid {
+        gap: 18px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-grid {
+        gap: 18px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-card {
+        min-height: 148px;
+        padding: 24px 26px;
+        border-radius: 28px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-title {
+        font-size: 17px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-main strong.planning-money-normal {
+        font-size: clamp(32px, 1.95vw, 40px);
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-goals-card,
+    body[data-page="planningPage"] #planningPage .planning-budget-card,
+    body[data-page="planningPage"] #planningPage .planning-calendar-card,
+    body[data-page="planningPage"] #planningPage .planning-result-card,
+    body[data-page="planningPage"] #planningPage .planning-quick-add-card {
+        padding: 24px;
+        border-radius: 28px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-goal-list,
+    body[data-page="planningPage"] #planningPage .planning-budget-list,
+    body[data-page="planningPage"] #planningPage .planning-payment-list {
+        max-height: 292px;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-goal-list li,
+    body[data-page="planningPage"] #planningPage .planning-budget-list li,
+    body[data-page="planningPage"] #planningPage .planning-payment-list li {
+        min-height: 96px;
+        padding: 14px 16px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-result-card {
+        gap: 18px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-result-card .card-header h2 {
+        font-size: 28px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-month-summary-grid {
+        gap: 16px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-month-summary-item {
+        min-height: 132px;
+        padding: 18px 20px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-quick-actions {
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-quick-action {
+        min-height: 96px;
+        padding: 16px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-quick-action span {
+        width: 54px;
+        height: 54px;
+        border-radius: 17px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-actions {
+        gap: 14px;
+    }
+
+    body[data-page="planningPage"] #planningPage .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action {
+        min-height: 86px;
+        padding: 14px 16px;
+    }
+}
+
+
+/* ==================================================
+   BLOCK 03 — PAGE HERO / HEADER + KPI CARDS
+   Top section similar to Transactions:
+   page title on the left, KPI cards on the right.
+================================================== */
+
+body[data-page="planningPage"] .planning-top-row {
+    display: grid;
+    grid-template-columns: minmax(330px, 0.72fr) minmax(0, 1.8fr);
+    gap: 28px;
+    align-items: center;
+
+    width: 100%;
+}
+
+body[data-page="planningPage"] .planning-reference-header {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body[data-page="planningPage"] .planning-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-title-icon {
+    display: grid;
+    place-items: center;
+
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+
+    border-radius: 18px;
+    background: #eaf2ff;
+    color: var(--planning-blue);
+}
+
+body[data-page="planningPage"] .planning-title-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+body[data-page="planningPage"] .planning-reference-header h1 {
+    margin: 0;
+
+    color: var(--planning-text);
+    font-size: clamp(42px, 4vw, 58px);
+    line-height: 0.95;
+    font-weight: 950;
+    letter-spacing: -0.06em;
+}
+
+body[data-page="planningPage"] .planning-reference-header p {
+    max-width: 520px;
+    margin: 14px 0 0;
+
+    color: var(--planning-muted);
+    font-size: clamp(17px, 1.45vw, 24px);
+    line-height: 1.28;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-top-row {
+        grid-template-columns: minmax(300px, 0.68fr) minmax(0, 1.7fr);
+        gap: 22px;
+    }
+
+    body[data-page="planningPage"] .planning-title-icon {
+        width: 56px;
+        height: 56px;
+        flex-basis: 56px;
+        border-radius: 17px;
+    }
+
+    body[data-page="planningPage"] .planning-title-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    body[data-page="planningPage"] .planning-reference-header h1 {
+        font-size: clamp(36px, 3.3vw, 50px);
+    }
+
+    body[data-page="planningPage"] .planning-reference-header p {
+        font-size: clamp(16px, 1.25vw, 21px);
+    }
+}
+
+@media (max-width: 1100px) {
+    body[data-page="planningPage"] .planning-top-row {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-title-wrap {
+        gap: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-title-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        border-radius: 15px;
+    }
+
+    body[data-page="planningPage"] .planning-title-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    body[data-page="planningPage"] .planning-reference-header h1 {
+        font-size: 32px;
+    }
+
+    body[data-page="planningPage"] .planning-reference-header p {
+        font-size: 14px;
+    }
+}
+
+
+
+/* ==================================================
+   BLOCK 04 — TOP KPI CARDS
+   Structure of each card:
+   1. Title
+   2. Icon + amount
+   3. Subtitle
+================================================== */
+
+/* ---------- BLOCK 04.1 — KPI GRID / SHARED BASE ---------- */
+
+body[data-page="planningPage"] .planning-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(235px, 1fr));
+    gap: 16px;
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-kpi-card {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 132px;
+    padding: 20px 22px;
+
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 13px 28px rgba(22, 60, 120, 0.065);
+}
+
+body[data-page="planningPage"] .planning-kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+body[data-page="planningPage"] .planning-kpi-title {
+    position: relative;
+    z-index: 1;
+
+    margin: 0;
+
+    color: #25385f;
+    font-size: 16px;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body[data-page="planningPage"] .planning-kpi-main {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-kpi-main:has(.planning-money-long),
+body[data-page="planningPage"] .planning-kpi-main:has(.planning-money-compact),
+body[data-page="planningPage"] .planning-kpi-main:has(.planning-money-micro) {
+    gap: 10px;
+}
+
+body[data-page="planningPage"] .planning-kpi-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+
+    border-radius: 16px;
+    flex-shrink: 0;
+}
+
+body[data-page="planningPage"] .planning-kpi-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+body[data-page="planningPage"] .planning-kpi-main strong {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+
+    color: #07183f;
+    font-size: clamp(25px, 1.9vw, 34px);
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* ---------- BLOCK 04.1.1 — KPI MONEY SIZE STATES ---------- */
+/* Long money values stay visible in one line without ellipsis. */
+body[data-page="planningPage"] .planning-kpi-main strong.planning-money-long {
+    font-size: clamp(19px, 1.25vw, 23px);
+    letter-spacing: -0.035em;
+}
+
+body[data-page="planningPage"] .planning-kpi-main strong.planning-money-compact {
+    font-size: clamp(17px, 1.05vw, 20px);
+    letter-spacing: -0.04em;
+}
+
+body[data-page="planningPage"] .planning-kpi-main strong.planning-money-micro {
+    font-size: clamp(15px, 0.9vw, 18px);
+    letter-spacing: -0.045em;
+}
+
+body[data-page="planningPage"] .planning-kpi-subtitle,
+body[data-page="planningPage"] .planning-kpi-card em {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+    margin: 0;
+
+    color: #5c6c8c;
+    font-size: 14px;
+    line-height: 1.25;
+    font-style: normal;
+    font-weight: 760;
+    letter-spacing: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body[data-page="planningPage"] .planning-kpi-progress,
+body[data-page="planningPage"] .planning-mini-line,
+body[data-page="planningPage"] .planning-hidden-metric {
+    display: none !important;
+}
+
+body[data-page="planningPage"] #planningSavingsMeta {
+    display: none !important;
+}
+
+/* ---------- BLOCK 04.2 — MONEY CARD ---------- */
+
+body[data-page="planningPage"] .planning-kpi-money-card,
+body[data-page="planningPage"] .planning-kpi-blue {
+    border: 1px solid rgba(75, 133, 255, 0.28);
+    background: linear-gradient(135deg, #2f73ef 0%, #65a1ff 100%);
+}
+
+body[data-page="planningPage"] .planning-kpi-money-card::before,
+body[data-page="planningPage"] .planning-kpi-blue::before {
+    background:
+            radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.20), transparent 25%),
+            radial-gradient(circle at 88% 92%, rgba(255, 255, 255, 0.14), transparent 35%);
+}
+
+body[data-page="planningPage"] .planning-kpi-money-card::after,
+body[data-page="planningPage"] .planning-kpi-blue::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    bottom: -54px;
+
+    width: 230px;
+    height: 115px;
+
+    border-radius: 140px 0 0 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04));
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+body[data-page="planningPage"] .planning-kpi-money-card .planning-kpi-title,
+body[data-page="planningPage"] .planning-kpi-money-card .planning-kpi-main strong,
+body[data-page="planningPage"] .planning-kpi-money-card .planning-kpi-subtitle,
+body[data-page="planningPage"] .planning-kpi-blue .planning-kpi-title,
+body[data-page="planningPage"] .planning-kpi-blue .planning-kpi-main strong,
+body[data-page="planningPage"] .planning-kpi-blue .planning-kpi-subtitle {
+    color: #ffffff;
+}
+
+body[data-page="planningPage"] .planning-kpi-money-card .planning-kpi-icon,
+body[data-page="planningPage"] .planning-kpi-blue .planning-kpi-icon {
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+body[data-page="planningPage"] .planning-kpi-money-card .planning-kpi-subtitle,
+body[data-page="planningPage"] .planning-kpi-blue .planning-kpi-subtitle {
+    opacity: 0.94;
+}
+
+/* ---------- BLOCK 04.3 — RECURRING CARD ---------- */
+
+body[data-page="planningPage"] .planning-kpi-green {
+    border: 1px solid #cae7d8;
+    background: linear-gradient(135deg, #f1fbf5 0%, #dff3e8 100%);
+}
+
+body[data-page="planningPage"] .planning-kpi-green::before {
+    background:
+            radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.58), transparent 34%),
+            radial-gradient(circle at 10% 92%, rgba(0, 169, 107, 0.06), transparent 36%);
+}
+
+body[data-page="planningPage"] .planning-kpi-green .planning-kpi-title {
+    color: #284e45;
+}
+
+body[data-page="planningPage"] .planning-kpi-green .planning-kpi-icon {
+    border: 1px solid rgba(30, 154, 101, 0.12);
+    background: linear-gradient(135deg, #d8f2e2 0%, #c7ead6 100%);
+    color: #149662;
+}
+
+body[data-page="planningPage"] .planning-kpi-green .planning-kpi-subtitle {
+    color: #4f6b62;
+}
+
+/* ---------- BLOCK 04.4 — FORECAST CARD ---------- */
+
+body[data-page="planningPage"] .planning-kpi-purple {
+    border: 1px solid #e9dcfb;
+    background: linear-gradient(135deg, #fcf8ff 0%, #f0e6ff 100%);
+}
+
+body[data-page="planningPage"] .planning-kpi-purple::before {
+    background:
+            radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.62), transparent 30%),
+            radial-gradient(circle at 8% 90%, rgba(139, 92, 246, 0.06), transparent 34%);
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-title {
+    color: #514875;
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-icon {
+    border: 1px solid rgba(124, 88, 217, 0.12);
+    background: linear-gradient(135deg, #edddff 0%, #ddc7ff 100%);
+    color: #7c58d9;
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-main strong {
+    color: #0aa56c;
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-subtitle {
+    color: #685e8c;
+}
+
+/* ---------- BLOCK 04.5 — ADAPTIVE ---------- */
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-kpi-grid {
+        gap: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-card {
+        min-height: 124px;
+        padding: 18px 19px;
+        gap: 10px;
+        border-radius: 23px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-title {
+        font-size: 15px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-main {
+        gap: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-icon {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        border-radius: 15px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-main strong.planning-money-normal {
+        font-size: clamp(23px, 1.65vw, 31px);
+    }
+
+    body[data-page="planningPage"] .planning-kpi-subtitle,
+    body[data-page="planningPage"] .planning-kpi-card em {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 1180px) {
+    body[data-page="planningPage"] .planning-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    body[data-page="planningPage"] .planning-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-card {
+        min-height: 118px;
+        padding: 17px 18px;
+        border-radius: 22px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-title {
+        font-size: 15px;
+    }
+
+    body[data-page="planningPage"] .planning-kpi-main strong.planning-money-normal {
+        font-size: 27px;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 05 — GOALS CARD
+   The "My financial goals" block and compact goal row.
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-goals-card {
+    padding: 20px;
+    border: 1px solid #dce8f7;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(31, 84, 158, 0.055);
+}
+
+body[data-page="planningPage"] .planning-goals-card .card-header h2 {
+    color: #07183f;
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -0.03em;
+}
+
+body[data-page="planningPage"] .planning-goals-card .dashboard-link-btn {
+    min-height: 40px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #ffffff;
+
+    color: var(--planning-blue);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+body[data-page="planningPage"] .planning-goals-card .planning-add-mini-btn {
+    min-height: 40px;
+    padding: 0 18px;
+
+    border: 1px solid var(--planning-blue);
+    border-radius: 14px;
+    background: var(--planning-blue);
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 950;
+
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.18);
+}
+
+/* ---------- BLOCK 05.1 — GOALS LIST / SCROLL AREA ---------- */
+/* Goal list inside the card.
+   Limits the height so the whole "My financial goals" block
+   does not grow endlessly when new goals are added. */
+
+body[data-page="planningPage"] .planning-goal-list {
+    display: grid;
+    gap: 8px;
+
+    max-height: 255px;
+    margin-top: 14px;
+    padding: 0 6px 0 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 104, 255, 0.35) transparent;
+}
+
+/* ---------- BLOCK 05.2 — GOALS LIST SCROLLBAR ---------- */
+/* Clean scrolling inside the goals list. */
+
+body[data-page="planningPage"] .planning-goal-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="planningPage"] .planning-goal-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .planning-goal-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.28);
+}
+
+body[data-page="planningPage"] .planning-goal-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.45);
+}
+
+/* ---------- BLOCK 05.3 — GOAL ITEM ---------- */
+
+body[data-page="planningPage"] .planning-goal-list li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+
+    width: 100%;
+    max-width: none;
+    min-height: 88px;
+    margin: 0;
+    padding: 12px 14px;
+
+    border: 1px solid #e1ebf8;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+
+    box-shadow: 0 6px 16px rgba(31, 84, 158, 0.04);
+}
+
+body[data-page="planningPage"] .planning-goal-thumb {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 14px;
+    background: var(--goal-soft, #e8fbf1);
+    color: var(--goal-color, var(--planning-green));
+
+    font-size: 20px;
+    line-height: 1;
+
+    align-self: center;
+}
+
+body[data-page="planningPage"] .planning-goal-content {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+/* ---------- BLOCK 05.4 — GOAL ITEM TOP ROW ---------- */
+
+body[data-page="planningPage"] .planning-goal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-goal-top > strong {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 950;
+    letter-spacing: -0.02em;
+}
+
+body[data-page="planningPage"] .planning-goal-target {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px;
+
+    flex: 0 0 auto;
+
+    color: #5f6d8f;
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+body[data-page="planningPage"] .planning-goal-target b {
+    color: #07183f;
+    font-size: 17px;
+    font-weight: 950;
+}
+
+/* ---------- BLOCK 05.5 — GOAL PROGRESS ROW ---------- */
+
+body[data-page="planningPage"] .planning-goal-progress-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+
+    width: 100%;
+}
+
+body[data-page="planningPage"] .planning-row-progress {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e9eff8;
+}
+
+body[data-page="planningPage"] .planning-row-progress span {
+    display: block;
+    height: 100%;
+
+    border-radius: inherit;
+    background: linear-gradient(
+            90deg,
+            var(--goal-color, var(--planning-green)),
+            color-mix(in srgb, var(--goal-color, var(--planning-green)) 72%, #ffffff)
+    );
+}
+
+body[data-page="planningPage"] .planning-goal-percent {
+    min-width: 46px;
+    padding: 5px 10px;
+
+    border-radius: 999px;
+    background: var(--goal-soft, #eef5ff);
+
+    color: var(--goal-color, var(--planning-blue));
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 950;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ---------- BLOCK 05.6 — GOAL BOTTOM ROW / ACTIONS ---------- */
+
+body[data-page="planningPage"] .planning-goal-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-goal-bottom p {
+    margin: 0;
+
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #6b7896;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+body[data-page="planningPage"] .planning-goal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    flex: 0 0 auto;
+}
+
+body[data-page="planningPage"] .fund-goal-btn {
+    min-height: 30px;
+    padding: 0 13px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 12px;
+    background: #ffffff;
+
+    color: var(--planning-blue);
+    font-size: 12px;
+    font-weight: 950;
+    white-space: nowrap;
+}
+
+body[data-page="planningPage"] .fund-goal-btn:hover {
+    background: #eef5ff;
+}
+
+body[data-page="planningPage"] .planning-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+}
+
+body[data-page="planningPage"] .planning-row-actions button {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 1px solid var(--planning-line);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--planning-blue);
+
+    font-size: 0;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-row-actions button:hover {
+    background: #eef5ff;
+}
+
+body[data-page="planningPage"] .edit-goal-btn::after {
+    content: "✎";
+    font-size: 14px;
+}
+
+body[data-page="planningPage"] .delete-goal-btn::after {
+    content: "×";
+    color: var(--planning-red);
+    font-size: 19px;
+}
+
+/* The bottom "Add new goal" block is hidden because the button already exists at the top. */
+body[data-page="planningPage"] .planning-goals-card .planning-add-row {
+    display: none;
+}
+
+/* ---------- ADAPTIVE ---------- */
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-goals-card {
+        padding: 18px 18px 16px;
+    }
+
+    body[data-page="planningPage"] .planning-goal-list {
+        gap: 8px;
+        max-height: 245px;
+        margin-top: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-goal-list li {
+        min-height: 84px;
+        padding: 11px 13px;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-goal-list li {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-goal-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 15px;
+        font-size: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-goal-top,
+    body[data-page="planningPage"] .planning-goal-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body[data-page="planningPage"] .planning-goal-target {
+        justify-content: flex-start;
+    }
+
+    body[data-page="planningPage"] .planning-goal-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    body[data-page="planningPage"] .fund-goal-btn {
+        flex: 1;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 06 — BUDGET CARD
+   The "Budget by category" block and compact budget rows.
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-budget-card {
+    padding: 20px;
+    border: 1px solid #dce8f7;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(31, 84, 158, 0.055);
+}
+
+body[data-page="planningPage"] .planning-budget-card .card-header h2 {
+    color: #07183f;
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -0.03em;
+}
+
+body[data-page="planningPage"] .planning-budget-card .dashboard-link-btn {
+    min-height: 40px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #ffffff;
+
+    color: var(--planning-blue);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+body[data-page="planningPage"] .planning-budget-card .planning-add-mini-btn {
+    min-height: 40px;
+    padding: 0 18px;
+
+    border: 1px solid var(--planning-blue);
+    border-radius: 14px;
+    background: var(--planning-blue);
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 950;
+
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.18);
+}
+
+/* ---------- BLOCK 06.1 — BUDGET LIST / SCROLL AREA ---------- */
+
+body[data-page="planningPage"] .planning-budget-list {
+    display: grid;
+    gap: 8px;
+
+    max-height: 245px;
+    margin-top: 14px;
+    padding: 0 6px 0 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 104, 255, 0.35) transparent;
+}
+
+body[data-page="planningPage"] .planning-budget-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="planningPage"] .planning-budget-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .planning-budget-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.28);
+}
+
+body[data-page="planningPage"] .planning-budget-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.45);
+}
+
+/* ---------- BLOCK 06.2 — BUDGET ITEM ---------- */
+
+body[data-page="planningPage"] .planning-budget-list li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 88px;
+    padding: 12px 14px;
+
+    border: 1px solid #e1ebf8;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+
+    box-shadow: 0 6px 16px rgba(31, 84, 158, 0.04);
+}
+
+body[data-page="planningPage"] .planning-budget-dot {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--budget-color, var(--planning-blue)) 14%, #ffffff);
+    color: var(--budget-color, var(--planning-blue));
+
+    font-size: 22px;
+    line-height: 1;
+
+    align-self: center;
+}
+
+body[data-page="planningPage"] .planning-budget-content {
+    display: grid;
+    gap: 9px;
+    min-width: 0;
+}
+
+/* ---------- BLOCK 06.3 — BUDGET ITEM TOP ROW ---------- */
+
+body[data-page="planningPage"] .planning-budget-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-budget-top > strong {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 950;
+    letter-spacing: -0.02em;
+}
+
+body[data-page="planningPage"] .planning-budget-top .planning-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    flex: 0 0 auto;
+}
+
+/* ---------- BLOCK 06.4 — BUDGET MONEY ROW ---------- */
+
+body[data-page="planningPage"] .planning-budget-money-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-budget-money-row span {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #6b7896;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .planning-budget-money-row b {
+    color: #07183f;
+    font-size: 14px;
+    font-weight: 950;
+}
+
+/* ---------- BLOCK 06.5 — BUDGET PROGRESS ROW ---------- */
+
+body[data-page="planningPage"] .planning-budget-progress-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+
+    width: 100%;
+}
+
+body[data-page="planningPage"] .planning-budget-meter {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e9eff8;
+}
+
+body[data-page="planningPage"] .planning-budget-meter i {
+    display: block;
+    height: 100%;
+
+    border-radius: inherit;
+    background: linear-gradient(
+            90deg,
+            var(--budget-color, var(--planning-blue)),
+            color-mix(in srgb, var(--budget-color, var(--planning-blue)) 72%, #ffffff)
+    );
+}
+
+body[data-page="planningPage"] .planning-budget-progress-row em {
+    min-width: 46px;
+    padding: 5px 10px;
+
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--budget-color, var(--planning-blue)) 12%, #ffffff);
+
+    color: var(--budget-color, var(--planning-blue));
+    font-size: 12px;
+    line-height: 1;
+    font-style: normal;
+    font-weight: 950;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ---------- BLOCK 06.6 — BUDGET ACTION ICONS ---------- */
+
+body[data-page="planningPage"] .edit-budget-btn::after {
+    content: "✎";
+    font-size: 14px;
+}
+
+body[data-page="planningPage"] .delete-budget-btn::after {
+    content: "×";
+    color: var(--planning-red);
+    font-size: 19px;
+}
+
+/* ---------- BLOCK 06.7 — BUDGET NOTE ---------- */
+
+body[data-page="planningPage"] .planning-budget-card .planning-note {
+    margin: 12px 0 0;
+    padding: 0;
+
+    color: #6b7896;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+/* ---------- BLOCK 06.8 — BUDGET ADAPTIVE ---------- */
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-budget-card {
+        padding: 18px 18px 16px;
+    }
+
+    body[data-page="planningPage"] .planning-budget-list {
+        gap: 8px;
+        max-height: 245px;
+        margin-top: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-budget-list li {
+        min-height: 84px;
+        padding: 11px 13px;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-budget-list li {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-budget-dot {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        font-size: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-budget-top,
+    body[data-page="planningPage"] .planning-budget-money-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body[data-page="planningPage"] .planning-budget-top .planning-row-actions {
+        justify-content: flex-start;
+    }
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 07 — PAYMENTS CALENDAR CARD
+   Payment calendar and recurring payment list.
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-calendar-card {
+    padding: 20px;
+    border: 1px solid #dce8f7;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(31, 84, 158, 0.055);
+}
+
+body[data-page="planningPage"] .planning-calendar-card .card-header h2 {
+    color: #07183f;
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -0.03em;
+}
+
+body[data-page="planningPage"] .planning-calendar-card .dashboard-link-btn {
+    min-height: 40px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #ffffff;
+
+    color: var(--planning-blue);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+body[data-page="planningPage"] .planning-calendar-card .planning-add-mini-btn {
+    min-height: 40px;
+    padding: 0 18px;
+
+    border: 1px solid var(--planning-blue);
+    border-radius: 14px;
+    background: var(--planning-blue);
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 950;
+
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.18);
+}
+
+/* ---------- BLOCK 07.1 — PAYMENT LIST / SCROLL AREA ---------- */
+
+body[data-page="planningPage"] .planning-payment-list {
+    display: grid;
+    gap: 8px;
+
+    max-height: 245px;
+    margin-top: 14px;
+    padding: 0 6px 0 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 104, 255, 0.35) transparent;
+}
+
+body[data-page="planningPage"] .planning-payment-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="planningPage"] .planning-payment-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .planning-payment-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.28);
+}
+
+body[data-page="planningPage"] .planning-payment-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.45);
+}
+
+/* ---------- BLOCK 07.2 — PROCESS SINGLE PAYMENT BUTTON ---------- */
+
+body[data-page="planningPage"] .process-single-recurring-btn {
+    width: auto !important;
+    min-width: 112px !important;
+    height: 36px !important;
+    padding: 0 16px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 1px solid rgba(37, 104, 255, 0.42) !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    color: var(--planning-blue) !important;
+
+    font-size: 13px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    white-space: nowrap !important;
+
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+body[data-page="planningPage"] .process-single-recurring-btn:hover {
+    background: #eef5ff !important;
+    transform: translateY(-1px);
+}
+
+/* ---------- BLOCK 07.3 — PAYMENT ITEM ---------- */
+
+body[data-page="planningPage"] .planning-payment-list li {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 88px;
+    padding: 12px 14px;
+
+    border: 1px solid #e1ebf8;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+
+    box-shadow: 0 6px 16px rgba(31, 84, 158, 0.04);
+}
+
+body[data-page="planningPage"] .planning-payment-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 14px;
+    background: #eaf2ff;
+    color: var(--planning-blue);
+
+    font-size: 20px;
+    line-height: 1;
+
+    align-self: center;
+}
+
+body[data-page="planningPage"] .planning-payment-content {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+/* ---------- BLOCK 07.4 — PAYMENT ITEM TOP ROW ---------- */
+
+body[data-page="planningPage"] .planning-payment-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-payment-top > strong {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 950;
+    letter-spacing: -0.02em;
+}
+
+body[data-page="planningPage"] .planning-payment-top > b {
+    flex: 0 0 auto;
+
+    color: #07183f;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 950;
+    white-space: nowrap;
+}
+
+/* ---------- BLOCK 07.5 — PAYMENT META ROW ---------- */
+
+body[data-page="planningPage"] .planning-payment-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-payment-meta span {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #6b7896;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .planning-payment-meta span:first-child {
+    padding: 4px 9px;
+
+    border-radius: 999px;
+    background: #eef5ff;
+
+    color: #405071;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* ---------- BLOCK 07.6 — PAYMENT BOTTOM ROW / ACTIONS ---------- */
+
+body[data-page="planningPage"] .planning-payment-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-payment-bottom em {
+    width: fit-content;
+    padding: 5px 10px;
+
+    border-radius: 999px;
+    background: #f2f6ff;
+
+    color: #405071;
+    font-size: 12px;
+    line-height: 1;
+    font-style: normal;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+body[data-page="planningPage"] .planning-payment-bottom .planning-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    flex: 0 0 auto;
+}
+
+/* ---------- BLOCK 07.7 — PAYMENT ACTION ICONS ---------- */
+
+body[data-page="planningPage"] .edit-recurring-btn::after {
+    content: "✎";
+    font-size: 14px;
+}
+
+body[data-page="planningPage"] .delete-recurring-btn::after {
+    content: "×";
+    color: var(--planning-red);
+    font-size: 19px;
+}
+
+/* ---------- BLOCK 07.8 — PAYMENT WARNING ---------- */
+
+body[data-page="planningPage"] .planning-recurring-wallet-warning {
+    margin: 4px 0 0;
+    padding: 9px 11px;
+
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 13px;
+
+    background: rgba(255, 247, 237, 0.96);
+    color: #92400e;
+
+    font-size: 12px;
+    font-weight: 850;
+    line-height: 1.35;
+}
+
+
+/* ---------- ADAPTIVE ---------- */
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-calendar-card {
+        padding: 18px 18px 16px;
+    }
+
+    body[data-page="planningPage"] .planning-payment-list {
+        gap: 8px;
+        max-height: 245px;
+        margin-top: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-payment-list li {
+        min-height: 84px;
+        padding: 11px 13px;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-payment-list li {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-payment-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 15px;
+        font-size: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-payment-top,
+    body[data-page="planningPage"] .planning-payment-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body[data-page="planningPage"] .planning-payment-bottom .planning-row-actions {
+        justify-content: flex-start;
+    }
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 08 — MONTH RESULT CARD
+   Monthly result: compact block with 3 mini cards.
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-result-card {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 16px;
+
+    min-height: auto;
+    padding: 20px;
+
+    overflow: hidden;
+    border: 1px solid #d8e5f7;
+    border-radius: 24px;
+    background: var(--planning-result-bg);
+    box-shadow: 0 16px 34px rgba(31, 84, 158, 0.07);
+}
+
+body[data-page="planningPage"] .planning-result-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+            radial-gradient(circle at 12% 18%, rgba(139, 92, 246, 0.10), transparent 34%),
+            radial-gradient(circle at 92% 88%, rgba(0, 169, 107, 0.08), transparent 32%);
+    pointer-events: none;
+}
+
+body[data-page="planningPage"] .planning-result-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- BLOCK 08.1 — RESULT HEADER ---------- */
+
+body[data-page="planningPage"] .planning-result-card .card-header {
+    margin: 0;
+}
+
+body[data-page="planningPage"] .planning-result-card .card-header h2 {
+    color: #07183f;
+    font-size: 26px;
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+}
+
+/* ---------- BLOCK 08.2 — RESULT SUMMARY GRID ---------- */
+
+body[data-page="planningPage"] .planning-month-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+/* ---------- BLOCK 08.3 — RESULT MINI CARD ---------- */
+
+body[data-page="planningPage"] .planning-month-summary-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+
+    min-height: 120px;
+    padding: 16px 18px;
+
+    border: 1px solid rgba(222, 235, 251, 0.9);
+    border-radius: 22px;
+    background: var(--planning-inner-card);
+    box-shadow: 0 8px 18px rgba(31, 84, 158, 0.045);
+    backdrop-filter: blur(10px);
+
+    transition: 0.18s ease;
+}
+
+body[data-page="planningPage"] .planning-month-summary-item:hover {
+    border-color: rgba(37, 104, 255, 0.28);
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 24px rgba(31, 84, 158, 0.08);
+    transform: translateY(-1px);
+}
+
+/* ---------- BLOCK 08.4 — RESULT MINI CARD ICON ---------- */
+
+body[data-page="planningPage"] .planning-month-summary-icon {
+    display: grid;
+    place-items: center;
+
+    width: 56px;
+    height: 56px;
+
+    border-radius: 18px;
+    font-size: 24px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .planning-summary-next .planning-month-summary-icon {
+    background: #eaf2ff;
+    color: var(--planning-blue);
+}
+
+body[data-page="planningPage"] .planning-summary-days .planning-month-summary-icon {
+    background: #f3ebff;
+    color: var(--planning-purple);
+}
+
+body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-icon {
+    background: #e8fbf1;
+    color: var(--planning-green);
+}
+
+/* ---------- BLOCK 08.5 — RESULT MINI CARD TEXT ---------- */
+
+body[data-page="planningPage"] .planning-month-summary-text {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-month-summary-text small {
+    display: block;
+
+    overflow: visible;
+    text-overflow: unset;
+    white-space: normal;
+
+    color: var(--planning-muted);
+    font-size: clamp(12px, 0.95vw, 14px);
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+body[data-page="planningPage"] .planning-month-summary-text strong {
+    display: block;
+
+    overflow: visible;
+    text-overflow: unset;
+    white-space: normal;
+
+    color: var(--planning-text);
+    font-size: 16px;
+    line-height: 1.15;
+    font-weight: 950;
+    letter-spacing: -0.025em;
+}
+
+body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-text {
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+    gap: 6px;
+}
+
+body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-text small {
+    max-width: 100%;
+
+    overflow: visible;
+    text-overflow: unset;
+    white-space: normal;
+
+    color: #647294;
+    font-size: clamp(14px, 1.15vw, 17px);
+    line-height: 1.08;
+    font-weight: 950;
+    letter-spacing: -0.045em;
+}
+
+body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-text strong {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    overflow: visible;
+    text-overflow: unset;
+    white-space: nowrap;
+
+    color: var(--planning-green) !important;
+
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.05;
+    font-weight: 950;
+    letter-spacing: -0.06em;
+}
+
+body[data-page="planningPage"] .planning-month-summary-text strong.income-amount {
+    color: var(--planning-green) !important;
+}
+
+body[data-page="planningPage"] .planning-month-summary-text strong.expense-amount {
+    color: var(--planning-red) !important;
+}
+
+/* ---------- BLOCK 08.6 — RESULT ADAPTIVE ---------- */
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-result-card {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-result-card .card-header h2 {
+        font-size: 24px;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-grid {
+        gap: 10px;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-item {
+        grid-template-columns: 48px minmax(0, 1fr);
+        min-height: 106px;
+        padding: 14px;
+        gap: 12px;
+        border-radius: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        font-size: 21px;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-text small {
+        font-size: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-text strong {
+        font-size: 14px;
+    }
+
+    body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-text {
+        gap: 6px;
+    }
+
+    body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-text small {
+        font-size: 12px;
+        line-height: 1.15;
+        font-weight: 900;
+        letter-spacing: 0;
+    }
+
+    body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-text strong {
+        display: block;
+
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
+
+        font-size: clamp(14px, 1.03vw, 17px);
+        line-height: 1.05;
+        font-weight: 950;
+        letter-spacing: -0.075em;
+    }
+
+    body[data-page="planningPage"] .planning-summary-balance .planning-month-summary-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        font-size: 19px;
+    }
+
+    body[data-page="planningPage"] .planning-summary-balance {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 10px;
+    }
+}
+
+@media (max-width: 1100px) {
+    body[data-page="planningPage"] .planning-month-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-item {
+        min-height: 94px;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-result-card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-month-summary-item {
+        min-height: 88px;
+        padding: 12px 14px;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09 — QUICK ADD CARD
+   Quick add: budget, goal and recurring payment.
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-quick-add-card {
+    padding: 20px;
+}
+
+body[data-page="planningPage"] .planning-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 14px;
+}
+
+body[data-page="planningPage"] .planning-quick-action {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 4px 13px;
+    align-items: center;
+
+    min-height: 84px;
+    padding: 13px;
+
+    border: 1px solid rgba(219, 231, 247, 0.95);
+    border-radius: var(--planning-radius-lg);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--planning-text);
+
+    text-align: left;
+    box-shadow: 0 7px 18px rgba(31, 84, 158, 0.035);
+    transition: 0.18s ease;
+}
+
+body[data-page="planningPage"] .planning-quick-action:hover {
+    border-color: rgba(37, 104, 255, 0.26);
+    background: #ffffff;
+    box-shadow: 0 11px 24px rgba(31, 84, 158, 0.065);
+    transform: translateY(-1px);
+}
+
+body[data-page="planningPage"] .planning-quick-action span {
+    grid-row: 1 / 3;
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: var(--planning-radius-md);
+    font-size: 21px;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-quick-budget span {
+    background: #eaf2ff;
+    color: var(--planning-blue);
+}
+
+body[data-page="planningPage"] .planning-quick-goal span {
+    background: #e8fbf1;
+    color: var(--planning-green);
+}
+
+body[data-page="planningPage"] .planning-quick-recurring span {
+    background: #f2eaff;
+    color: var(--planning-purple);
+}
+
+body[data-page="planningPage"] .planning-quick-action strong {
+    color: var(--planning-text);
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-quick-action small {
+    color: var(--planning-muted);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+@media (max-width: 900px) {
+    body[data-page="planningPage"] .planning-quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================================
+   BLOCK 09.2 — QUICK ADD COMPACT MODE
+   Compact version on the right under "Monthly result":
+   shows only icon + title.
+================================================== */
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact {
+    padding: 16px 18px 18px;
+
+    border: 1px solid #d9e7f8;
+    border-radius: 24px;
+    background: var(--planning-quick-bg);
+
+    box-shadow: 0 12px 28px rgba(31, 84, 158, 0.06);
+}
+
+/* ---------- HEADER ---------- */
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-bottom: 14px;
+}
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .card-header h2 {
+    font-size: 22px;
+    line-height: 1.05;
+    font-weight: 950;
+    letter-spacing: -0.035em;
+}
+
+/* Right-side badge. */
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-height: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    color: #667595;
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+/* ---------- ACTIONS ---------- */
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 0;
+}
+
+/* ---------- ACTION CARD ---------- */
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+
+    min-height: 78px;
+    padding: 12px 14px;
+
+    border: 1px solid rgba(220, 232, 247, 0.95);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.88);
+
+    color: var(--planning-text);
+    text-align: left;
+
+    box-shadow: 0 6px 16px rgba(31, 84, 158, 0.04);
+    transition: 0.18s ease;
+}
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action:hover {
+    transform: translateY(-1px);
+    border-color: rgba(37, 104, 255, 0.28);
+    background: #ffffff;
+    box-shadow: 0 10px 22px rgba(31, 84, 158, 0.07);
+}
+
+/* ---------- ICON ---------- */
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action span {
+    grid-row: auto;
+
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 17px;
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ---------- TEXT ---------- */
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action strong {
+    display: block;
+
+    color: #07183f;
+    font-size: 16px;
+    line-height: 1.08;
+    font-weight: 950;
+    letter-spacing: -0.025em;
+
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+}
+
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-recurring strong {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.05;
+    white-space: normal;
+}
+
+/* In compact mode, the description is hidden. */
+body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action small {
+    display: none;
+}
+
+/* ---------- LAPTOP ---------- */
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact {
+        padding: 15px 16px 16px;
+    }
+
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .card-header h2 {
+        font-size: 21px;
+    }
+
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-card-badge {
+        font-size: 12px;
+    }
+
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-actions {
+        gap: 10px;
+    }
+
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action {
+        grid-template-columns: 46px minmax(0, 1fr);
+        min-height: 70px;
+        padding: 10px 12px;
+        gap: 12px;
+        border-radius: 18px;
+    }
+
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action span {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        font-size: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-quick-add-card.planning-quick-add-card-compact .planning-quick-action strong {
+        font-size: 15px;
+    }
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 10 — EMPTY STATES
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-empty-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 13px;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 82px;
+    padding: 14px;
+
+    border: 1px solid var(--planning-line-soft);
+    border-radius: var(--planning-radius-lg);
+    background: #ffffff;
+}
+
+body[data-page="planningPage"] .planning-empty-row > span {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: var(--planning-radius-md);
+    background: #eaf2ff;
+    color: var(--planning-blue);
+
+    font-size: 22px;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-empty-row strong {
+    color: var(--planning-text);
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-empty-row small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--planning-muted);
+    font-weight: 750;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 11 — FORM MODAL
+============================================================================================================================== */
+
+/* ---------- BLOCK 11.1 — MODAL OVERLAYS ---------- */
+
+body[data-page="planningPage"] .planning-form-overlay,
+body[data-page="planningPage"] .planning-list-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: none;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(8, 18, 42, 0.48);
+    backdrop-filter: blur(9px);
+}
+
+body[data-page="planningPage"] .planning-form-overlay.is-open,
+body[data-page="planningPage"] .planning-list-overlay.is-open {
+    display: grid;
+}
+
+body[data-page="planningPage"] .planning-form-overlay {
+    overflow: visible;
+}
+
+/* ---------- BLOCK 11.2 — MODAL SHELLS ---------- */
+
+body[data-page="planningPage"] .planning-forms-card,
+body[data-page="planningPage"] .planning-list-modal {
+    width: min(820px, calc(100vw - 48px));
+    max-height: min(88vh, 760px);
+
+    padding: 0;
+
+    border: 1px solid rgba(205, 220, 242, 0.95);
+    border-radius: var(--planning-radius-xl);
+    background: #ffffff;
+    box-shadow: 0 28px 80px rgba(8, 18, 42, 0.28);
+}
+
+body[data-page="planningPage"] .planning-forms-card,
+body[data-page="planningPage"] .planning-forms-card:not(.is-open),
+body[data-page="planningPage"] .planning-forms-card.is-open {
+    display: block;
+    overflow: visible;
+}
+
+body[data-page="planningPage"] .planning-list-modal {
+    overflow: auto;
+}
+
+body[data-page="planningPage"] .planning-forms-card:has(#recurringTab.active-planning-tab) {
+    width: min(900px, calc(100vw - 48px));
+}
+
+/* ---------- BLOCK 11.3 — MODAL HEADER ---------- */
+
+body[data-page="planningPage"] .planning-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    margin: 0;
+    padding: 20px 22px 16px;
+
+    border-top-left-radius: var(--planning-radius-xl);
+    border-top-right-radius: var(--planning-radius-xl);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+
+    border-bottom: 1px solid #e4edf8;
+    background: #ffffff;
+    backdrop-filter: none;
+}
+
+body[data-page="planningPage"] .planning-modal-close {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--planning-line);
+    border-radius: var(--planning-radius-md);
+    background: #ffffff;
+    color: var(--planning-muted);
+
+    font-size: 25px;
+    font-weight: 850;
+}
+
+/* ---------- BLOCK 11.4 — TABS ---------- */
+
+body[data-page="planningPage"] .planning-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+
+    margin: 20px 22px 0;
+    padding: 6px;
+
+    border: 1px solid var(--planning-line);
+    border-radius: var(--planning-radius-md);
+    background: var(--planning-soft);
+}
+
+body[data-page="planningPage"] .planning-tab-btn {
+    min-height: 46px;
+
+    border: 0;
+    border-radius: var(--planning-radius-sm);
+    background: transparent;
+    color: var(--planning-muted);
+
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-tab-btn.active {
+    background: #ffffff;
+    color: var(--planning-blue);
+    box-shadow: var(--planning-shadow-soft);
+}
+
+body[data-page="planningPage"] .planning-tab-contents,
+body[data-page="planningPage"] .planning-list-content {
+    padding: 20px 22px 22px;
+}
+
+body[data-page="planningPage"] .planning-tab-contents,
+body[data-page="planningPage"] .planning-tab-content {
+    overflow: visible;
+}
+
+body[data-page="planningPage"] .planning-tab-content {
+    display: none !important;
+}
+
+body[data-page="planningPage"] .planning-tab-content.active-planning-tab {
+    display: block !important;
+}
+
+body[data-page="planningPage"] .planning-tab-contents {
+    border-bottom-left-radius: var(--planning-radius-xl);
+    border-bottom-right-radius: var(--planning-radius-xl);
+    background: #ffffff;
+}
+
+/* ---------- BLOCK 11.5 — BASE FORM FIELDS ---------- */
+
+body[data-page="planningPage"] .planning-inline-form,
+body[data-page="planningPage"] .recurring-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+body[data-page="planningPage"] .planning-inline-form input,
+body[data-page="planningPage"] .planning-inline-form select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 15px;
+
+    border: 1px solid var(--planning-line);
+    border-radius: var(--planning-radius-md);
+    background: #ffffff;
+    color: var(--planning-text);
+
+    font-size: 15px;
+    outline: none;
+}
+
+body[data-page="planningPage"] .planning-inline-form input:focus,
+body[data-page="planningPage"] .planning-inline-form select:focus {
+    border-color: rgba(37, 104, 255, 0.65);
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+body[data-page="planningPage"] .planning-inline-form button[type="submit"] {
+    grid-column: 1 / -1;
+
+    min-height: 54px;
+
+    border: 0;
+    border-radius: var(--planning-radius-md);
+    background: var(--planning-blue);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 950;
+}
+
+/* ---------- BLOCK 11.6 — FORM FIELD WITH LABEL ---------- */
+
+body[data-page="planningPage"] .planning-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+body[data-page="planningPage"] .planning-field-label {
+    margin: 0;
+
+    color: #5f6d8f;
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+body[data-page="planningPage"] .planning-field-note {
+    margin: -2px 0 0;
+
+    color: #7a87a6;
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 750;
+}
+
+/* ---------- BLOCK 11.7 — GOAL FORM ---------- */
+
+body[data-page="planningPage"] #goalForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+    align-items: start;
+    overflow: visible;
+}
+
+body[data-page="planningPage"] #goalForm .planning-field {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    min-width: 0;
+    overflow: visible;
+}
+
+body[data-page="planningPage"] #goalForm .planning-field-label {
+    margin: 0;
+
+    color: #5f6d8f;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+}
+
+body[data-page="planningPage"] #goalForm input,
+body[data-page="planningPage"] #goalForm select {
+    width: 100%;
+    min-height: 58px;
+    padding: 0 22px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1d2f57;
+
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 850;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+body[data-page="planningPage"] #goalForm input::placeholder {
+    color: #9aa5bd;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+body[data-page="planningPage"] #goalForm input:focus,
+body[data-page="planningPage"] #goalForm select:focus {
+    border-color: #7ea6ff;
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+body[data-page="planningPage"] #goalForm button[type="submit"] {
+    grid-column: 1 / -1;
+
+    min-height: 62px;
+    margin-top: 4px;
+
+    border-radius: 20px;
+}
+
+/* ---------- BLOCK 11.8 — GOAL THEME CUSTOM DROPDOWN ---------- */
+
+body[data-page="planningPage"] .goal-theme-picker {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+}
+
+body[data-page="planningPage"] .goal-theme-selected {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 0 18px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1d2f57;
+
+    font-size: 16px;
+    font-weight: 850;
+    text-align: left;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+body[data-page="planningPage"] .goal-theme-selected:hover {
+    background: #f8fbff;
+}
+
+body[data-page="planningPage"] .goal-theme-picker.is-open .goal-theme-selected {
+    border-color: #7ea6ff;
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+body[data-page="planningPage"] .goal-theme-selected-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .goal-theme-selected-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="planningPage"] .goal-theme-selected-arrow {
+    color: #07183f;
+    font-size: 20px;
+    font-weight: 900;
+    transition: transform 0.18s ease;
+}
+
+body[data-page="planningPage"] .goal-theme-picker.is-open .goal-theme-selected-arrow {
+    transform: rotate(180deg);
+}
+
+body[data-page="planningPage"] .goal-theme-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 5000;
+
+    display: none;
+
+    max-height: 245px;
+    padding: 8px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 18px 38px rgba(8, 18, 42, 0.14);
+}
+
+body[data-page="planningPage"] .goal-theme-picker.is-open .goal-theme-menu {
+    display: grid;
+    gap: 4px;
+}
+
+body[data-page="planningPage"] .goal-theme-option {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #07183f;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+body[data-page="planningPage"] .goal-theme-option:hover {
+    background: #f2f6ff;
+}
+
+body[data-page="planningPage"] .goal-theme-option.is-active {
+    background: #eef5ff;
+}
+
+body[data-page="planningPage"] .goal-theme-option span {
+    font-size: 20px;
+}
+
+body[data-page="planningPage"] .goal-theme-option strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .goal-theme-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="planningPage"] .goal-theme-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .goal-theme-menu::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.28);
+}
+
+body[data-page="planningPage"] .goal-theme-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.45);
+}
+
+/* ---------- BLOCK 11.9 — MODAL FORMS ADAPTIVE ---------- */
+
+@media (max-width: 900px) {
+    body[data-page="planningPage"] .planning-inline-form,
+    body[data-page="planningPage"] .recurring-form-grid,
+    body[data-page="planningPage"] #goalForm,
+    body[data-page="planningPage"] #recurringPaymentForm {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="planningPage"] #goalForm {
+        gap: 14px;
+    }
+
+    body[data-page="planningPage"] #goalForm .planning-field-label {
+        font-size: 15px;
+    }
+
+    body[data-page="planningPage"] #goalForm input,
+    body[data-page="planningPage"] #goalForm select,
+    body[data-page="planningPage"] #recurringPaymentForm input,
+    body[data-page="planningPage"] #recurringPaymentForm select,
+    body[data-page="planningPage"] .goal-theme-selected {
+        min-height: 56px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-forms-card,
+    body[data-page="planningPage"] .planning-list-modal {
+        width: 100%;
+        max-height: calc(100vh - 24px);
+        border-radius: 20px;
+    }
+
+    body[data-page="planningPage"] .planning-tabs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 12.1 — BUDGET CATEGORY CUSTOM DROPDOWN
+============================================================================================================================== */
+
+body[data-page="planningPage"] .budget-category-picker {
+    position: relative;
+    width: 100%;
+}
+
+/* ---------- selected field ---------- */
+
+body[data-page="planningPage"] .budget-category-selected {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 0 18px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #07183f;
+
+    font-size: 16px;
+    font-weight: 900;
+    text-align: left;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+body[data-page="planningPage"] .budget-category-selected:hover {
+    background: #f9fbff;
+}
+
+body[data-page="planningPage"] .budget-category-picker.is-open .budget-category-selected {
+    border-color: #7ea6ff;
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+body[data-page="planningPage"] .budget-category-selected-icon {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 13px;
+    background: #eef5ff;
+
+    font-size: 21px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .budget-category-selected-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+body[data-page="planningPage"] .budget-category-selected-arrow {
+    display: grid;
+    place-items: center;
+
+    color: #07183f;
+    font-size: 18px;
+    font-weight: 900;
+
+    transition: transform 0.18s ease;
+}
+
+body[data-page="planningPage"] .budget-category-picker.is-open .budget-category-selected-arrow {
+    transform: rotate(180deg);
+}
+
+/* ---------- menu ---------- */
+
+body[data-page="planningPage"] .budget-category-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 5000;
+
+    display: none;
+
+    max-height: 235px;
+    padding: 8px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #ffffff;
+
+    box-shadow: 0 18px 42px rgba(8, 18, 42, 0.16);
+}
+
+body[data-page="planningPage"] .budget-category-picker.is-open .budget-category-menu {
+    display: grid;
+    gap: 4px;
+}
+
+/* ---------- menu option ---------- */
+
+body[data-page="planningPage"] .budget-category-option {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 5px 10px;
+
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #07183f;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+body[data-page="planningPage"] .budget-category-option:hover {
+    background: #f6f9ff;
+}
+
+body[data-page="planningPage"] .budget-category-option.is-active {
+    background: #f1f6ff;
+}
+
+body[data-page="planningPage"] .budget-category-option span {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 11px;
+    background: #eef5ff;
+
+    font-size: 18px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .budget-category-option.is-active span {
+    background: #e2ecff;
+}
+
+body[data-page="planningPage"] .budget-category-option strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 15px;
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+/* ---------- scrollbar ---------- */
+
+body[data-page="planningPage"] .budget-category-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+body[data-page="planningPage"] .budget-category-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .budget-category-menu::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.25);
+}
+
+body[data-page="planningPage"] .budget-category-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.4);
+}
+
+
+
+/* ---------- BLOCK 11.10 — RECURRING PAYMENT FORM ---------- */
+
+body[data-page="planningPage"] #recurringPaymentForm {
+    display: grid;
+    grid-template-columns: 1.2fr 1.05fr 1fr;
+    grid-template-areas:
+        "title title amount"
+        "category account frequency"
+        "date date date"
+        "submit submit submit";
+
+    gap: 14px 16px;
+    align-items: start;
+}
+
+/* ---------- field positions ---------- */
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-recurring-title-field {
+    grid-area: title;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-recurring-amount-field {
+    grid-area: amount;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-recurring-category-field {
+    grid-area: category;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-recurring-account-field {
+    grid-area: account;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-recurring-frequency-field {
+    grid-area: frequency;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-recurring-date-field {
+    grid-area: date;
+}
+
+/* ---------- field wrapper ---------- */
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-field {
+    display: grid;
+    gap: 7px;
+    align-content: start;
+    min-width: 0;
+}
+
+/* ---------- labels ---------- */
+
+body[data-page="planningPage"] #recurringPaymentForm .planning-field-label {
+    margin: 0;
+
+    color: #647294;
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 850;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- inputs / selects ---------- */
+
+body[data-page="planningPage"] #recurringPaymentForm input,
+body[data-page="planningPage"] #recurringPaymentForm select {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #07183f;
+
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 800;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm input::placeholder {
+    color: #98a4bd;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm input:focus,
+body[data-page="planningPage"] #recurringPaymentForm select:focus {
+    border-color: #7ea6ff;
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+/* ---------- submit ---------- */
+
+body[data-page="planningPage"] #recurringPaymentForm button[type="submit"] {
+    grid-area: submit;
+
+    min-height: 54px;
+    margin-top: 6px;
+
+    border: 0;
+    border-radius: 18px;
+    background: var(--planning-blue);
+    color: #ffffff;
+
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] #recurringPaymentForm button[type="submit"]:hover {
+    background: var(--planning-blue-dark);
+}
+
+/* ---------- ADAPTIVE ---------- */
+
+@media (max-width: 980px) {
+    body[data-page="planningPage"] #recurringPaymentForm {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "title amount"
+            "category account"
+            "frequency frequency"
+            "date date"
+            "submit submit";
+    }
+}
+
+@media (max-width: 760px) {
+    body[data-page="planningPage"] #recurringPaymentForm {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "amount"
+            "category"
+            "account"
+            "frequency"
+            "date"
+            "submit";
+    }
+}
+
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 12.2 — PAYMENT CATEGORY CUSTOM DROPDOWN
+============================================================================================================================== */
+
+body[data-page="planningPage"] .payment-category-picker {
+    position: relative;
+    width: 100%;
+}
+
+body[data-page="planningPage"] .payment-category-selected {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #07183f;
+
+    font-size: 15px;
+    font-weight: 850;
+    text-align: left;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+body[data-page="planningPage"] .payment-category-selected:hover {
+    background: #f8fbff;
+}
+
+body[data-page="planningPage"] .payment-category-picker.is-open .payment-category-selected {
+    border-color: #7ea6ff;
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+body[data-page="planningPage"] .payment-category-selected-icon {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 10px;
+    background: #eef5ff;
+
+    font-size: 17px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .payment-category-selected-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .payment-category-selected-arrow {
+    display: grid;
+    place-items: center;
+
+    color: #07183f;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 900;
+
+    transition: transform 0.18s ease;
+}
+
+body[data-page="planningPage"] .payment-category-picker.is-open .payment-category-selected-arrow {
+    transform: rotate(180deg);
+}
+
+body[data-page="planningPage"] .payment-category-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 7000;
+
+    display: none;
+
+    max-height: 225px;
+    padding: 7px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow: 0 18px 42px rgba(8, 18, 42, 0.16);
+}
+
+body[data-page="planningPage"] .payment-category-picker.is-open .payment-category-menu {
+    display: grid;
+    gap: 3px;
+}
+
+body[data-page="planningPage"] .payment-category-option {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 5px 9px;
+
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: #07183f;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+body[data-page="planningPage"] .payment-category-option:hover {
+    background: #f6f9ff;
+}
+
+body[data-page="planningPage"] .payment-category-option.is-active {
+    background: #eef5ff;
+}
+
+body[data-page="planningPage"] .payment-category-option span {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 10px;
+    background: #eef5ff;
+
+    font-size: 16px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .payment-category-option.is-active span {
+    background: #dfeaff;
+}
+
+body[data-page="planningPage"] .payment-category-option strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 14px;
+    line-height: 1.1;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .payment-category-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+body[data-page="planningPage"] .payment-category-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .payment-category-menu::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.25);
+}
+
+body[data-page="planningPage"] .payment-category-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.4);
+}
+
+@media (max-width: 760px) {
+    body[data-page="planningPage"] .payment-category-selected {
+        min-height: 52px;
+    }
+
+    body[data-page="planningPage"] .payment-category-menu {
+        max-height: 210px;
+    }
+}
+
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 12.3 — PAYMENT ACCOUNT CUSTOM DROPDOWN
+============================================================================================================================== */
+
+body[data-page="planningPage"] .payment-account-picker {
+    position: relative;
+    width: 100%;
+}
+
+body[data-page="planningPage"] .payment-account-selected {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #07183f;
+
+    font-size: 15px;
+    font-weight: 850;
+    text-align: left;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+body[data-page="planningPage"] .payment-account-selected:hover {
+    background: #f8fbff;
+}
+
+body[data-page="planningPage"] .payment-account-picker.is-open .payment-account-selected {
+    border-color: #7ea6ff;
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.08);
+}
+
+body[data-page="planningPage"] .payment-account-selected-icon {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 10px;
+    background: #eef5ff;
+
+    font-size: 17px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .payment-account-selected-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .payment-account-selected-arrow {
+    display: grid;
+    place-items: center;
+
+    color: #07183f;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 900;
+
+    transition: transform 0.18s ease;
+}
+
+body[data-page="planningPage"] .payment-account-picker.is-open .payment-account-selected-arrow {
+    transform: rotate(180deg);
+}
+
+/* ---------- dropdown menu ---------- */
+
+body[data-page="planningPage"] .payment-account-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 7000;
+
+    display: none;
+
+    max-height: 225px;
+    padding: 7px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow: 0 18px 42px rgba(8, 18, 42, 0.16);
+}
+
+body[data-page="planningPage"] .payment-account-picker.is-open .payment-account-menu {
+    display: grid;
+    gap: 3px;
+}
+
+/* ---------- dropdown option ---------- */
+
+body[data-page="planningPage"] .payment-account-option {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 5px 9px;
+
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: #07183f;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+body[data-page="planningPage"] .payment-account-option:hover {
+    background: #f6f9ff;
+}
+
+body[data-page="planningPage"] .payment-account-option.is-active {
+    background: #eef5ff;
+}
+
+body[data-page="planningPage"] .payment-account-option-icon {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 10px;
+    background: #eef5ff;
+
+    font-size: 16px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .payment-account-option.is-active .payment-account-option-icon {
+    background: #dfeaff;
+}
+
+body[data-page="planningPage"] .payment-account-option strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: #07183f;
+    font-size: 14px;
+    line-height: 1.1;
+    font-weight: 850;
+}
+
+/* ---------- scrollbar ---------- */
+
+body[data-page="planningPage"] .payment-account-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+body[data-page="planningPage"] .payment-account-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="planningPage"] .payment-account-menu::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.25);
+}
+
+body[data-page="planningPage"] .payment-account-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 104, 255, 0.4);
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 760px) {
+    body[data-page="planningPage"] .payment-account-selected {
+        min-height: 52px;
+    }
+
+    body[data-page="planningPage"] .payment-account-menu {
+        max-height: 210px;
+    }
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 13 — LIST MODAL
+============================================================================================================================== */
+
+body[data-page="planningPage"] .planning-list-content {
+    display: grid;
+    gap: 10px;
+}
+
+body[data-page="planningPage"] .planning-list-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 13px;
+    align-items: center;
+
+    min-height: 74px;
+    padding: 13px;
+
+    border: 1px solid var(--planning-line-soft);
+    border-radius: var(--planning-radius-lg);
+    background: #ffffff;
+}
+
+body[data-page="planningPage"] .planning-list-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: var(--planning-radius-md);
+    background: color-mix(in srgb, var(--budget-color, var(--planning-blue)) 16%, #ffffff);
+    color: var(--budget-color, var(--planning-blue));
+}
+
+body[data-page="planningPage"] .planning-list-goal-icon {
+    background: var(--goal-soft, #e8fbf1);
+    color: var(--goal-color, var(--planning-green));
+    font-size: 22px;
+    line-height: 1;
+}
+
+body[data-page="planningPage"] .planning-list-row strong,
+body[data-page="planningPage"] .planning-list-row em {
+    color: var(--planning-text);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-list-row p {
+    margin: 4px 0 0;
+
+    color: var(--planning-muted);
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 750;
+}
+
+body[data-page="planningPage"] .planning-list-row i {
+    display: block;
+
+    height: 6px;
+    margin-top: 9px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #e9eff8;
+}
+
+body[data-page="planningPage"] .planning-list-row i b {
+    display: block;
+    height: 100%;
+    background: var(--planning-green);
+}
+
+body[data-page="planningPage"] .planning-list-warning {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    margin-top: 8px;
+    padding: 7px 10px;
+
+    border: 1px solid rgba(245, 158, 11, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 247, 237, 0.95);
+
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 850;
+}
+
+body[data-page="planningPage"] .planning-list-empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+
+    padding: 38px 18px;
+
+    color: var(--planning-muted);
+    text-align: center;
+}
+
+body[data-page="planningPage"] .planning-list-empty span {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: var(--planning-radius-md);
+    background: #eaf2ff;
+    color: var(--planning-blue);
+
+    font-size: 26px;
+    font-weight: 950;
+}
+
+body[data-page="planningPage"] .planning-list-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 16px 22px 20px;
+    border-top: 1px solid #e4edf8;
+}
+
+@media (max-width: 640px) {
+    body[data-page="planningPage"] .planning-list-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+    }
+
+    body[data-page="planningPage"] .planning-list-row em {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 14 — PLANNING CUSTOM DIALOGS
+============================================================================================================================== */
+
+/* ---------- BLOCK 14.1 — DIALOG OVERLAY ---------- */
+
+.planning-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(8, 20, 54, 0.46);
+    backdrop-filter: blur(14px);
+}
+
+/* ---------- BLOCK 14.2 — DIALOG CARD BASE ---------- */
+
+.planning-dialog-card {
+    position: relative;
+
+    width: min(100%, 760px);
+    padding: 34px 36px 30px;
+
+    border: 1px solid rgba(215, 227, 243, 0.95);
+    border-radius: 34px;
+    background:
+            radial-gradient(circle at 0% 0%, rgba(31, 107, 255, 0.10), transparent 34%),
+            linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+
+    box-shadow:
+            0 34px 90px rgba(15, 23, 42, 0.24),
+            0 10px 26px rgba(31, 107, 255, 0.08);
+
+    animation: planningDialogIn 0.18s ease both;
+}
+
+@keyframes planningDialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.975);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- BLOCK 14.3 — CLOSE BUTTON ---------- */
+
+.planning-dialog-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    padding: 0;
+
+    border: 1px solid #d7e3f3;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+
+    color: #647294;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 850;
+
+    cursor: pointer;
+    box-shadow: none;
+
+    transition: 0.16s ease;
+}
+
+.planning-dialog-close:hover {
+    border-color: #bcd2f3;
+    background: #f8fbff;
+    color: #06143a;
+    transform: translateY(-1px);
+}
+
+/* ---------- BLOCK 14.4 — CONFIRM HEADER ---------- */
+
+.planning-dialog-confirm-header {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+
+    padding-right: 58px;
+    margin-bottom: 24px;
+}
+
+.planning-dialog-confirm-badge {
+    display: grid;
+    place-items: center;
+
+    width: 82px;
+    height: 82px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 26px;
+    background:
+            radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.95), transparent 38%),
+            linear-gradient(135deg, #eaf3ff 0%, #edf5ff 100%);
+
+    color: #2568ff;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 950;
+    overflow: hidden;
+
+    box-shadow: 0 14px 28px rgba(31, 107, 255, 0.10);
+}
+.planning-dialog-confirm-headings {
+    min-width: 0;
+}
+
+.planning-dialog-confirm-headings h3 {
+    margin: 0;
+
+    color: #06143a;
+    font-size: clamp(34px, 3vw, 48px);
+    line-height: 0.98;
+    font-weight: 950;
+    letter-spacing: -0.055em;
+}
+
+.planning-dialog-confirm-headings p {
+    margin: 12px 0 0;
+
+    color: #5d6d8e;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 850;
+}
+
+/* ---------- BLOCK 14.5 — CONFIRM SUMMARY ---------- */
+
+.planning-dialog-confirm-summary {
+    display: grid;
+    gap: 12px;
+
+    margin-bottom: 18px;
+    padding: 18px 20px;
+
+    border: 1px solid #dfe9f7;
+    border-radius: 24px;
+    background:
+            linear-gradient(180deg, #fbfdff 0%, #f5f9ff 100%);
+}
+
+.planning-dialog-confirm-summary-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+}
+
+.planning-dialog-confirm-summary-item span {
+    min-width: 0;
+
+    color: #5d6d8e;
+    font-size: 15px;
+    line-height: 1.25;
+    font-weight: 900;
+}
+
+.planning-dialog-confirm-summary-item strong {
+    color: #06143a;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 950;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---------- BLOCK 14.6 — DIALOG NOTE ---------- */
+
+.planning-dialog-note {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+
+    margin: 0 0 26px;
+    padding: 16px 18px;
+
+    border: 1px solid #dfe9f7;
+    border-radius: 22px;
+    background: #f8fbff;
+}
+
+.planning-dialog-note-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 14px;
+    background: #eaf3ff;
+
+    color: #2568ff;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+.planning-dialog-note-text {
+    color: #5d6d8e;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 850;
+}
+
+/* ---------- BLOCK 14.7 — DIALOG ACTIONS ---------- */
+
+.planning-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+
+    margin-top: 0;
+}
+
+.planning-dialog-primary,
+.planning-dialog-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 190px;
+    min-height: 62px;
+    padding: 0 28px;
+
+    border-radius: 20px;
+
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 950;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+.planning-dialog-primary {
+    border: 0;
+    background: linear-gradient(135deg, #2b6cff 0%, #255bff 100%);
+    color: #ffffff;
+
+    box-shadow: 0 18px 34px rgba(37, 91, 255, 0.24);
+}
+
+.planning-dialog-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.planning-dialog-secondary {
+    border: 1px solid #d7e3f3;
+    background: #ffffff;
+    color: #5d6d8e;
+
+    box-shadow: none;
+}
+
+.planning-dialog-secondary:hover {
+    border-color: #c5d8f3;
+    background: #f8fbff;
+    color: #06143a;
+}
+
+/* ---------- BLOCK 14.8 — MESSAGE DIALOGS ---------- */
+
+.planning-dialog-card:not(.planning-dialog-confirm) {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 18px;
+
+    width: min(100%, 560px);
+}
+
+.planning-dialog-icon {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 24px;
+    background: #eaf3ff;
+
+    color: #1f6bff;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+.planning-dialog-error .planning-dialog-icon {
+    background: #fff0f2;
+    color: #ff3158;
+}
+
+.planning-dialog-success .planning-dialog-icon {
+    background: #e8fbf1;
+    color: #00a96b;
+}
+
+.planning-dialog-content {
+    min-width: 0;
+}
+
+.planning-dialog-content h3 {
+    margin: 0;
+
+    color: #06143a;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.045em;
+}
+
+.planning-dialog-content p {
+    margin: 12px 0 0;
+
+    color: #5d6d8e;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.planning-dialog-card:not(.planning-dialog-confirm) .planning-dialog-actions {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+}
+
+/* ---------- BLOCK 14.9 — RESPONSIVE ---------- */
+
+@media (max-width: 760px) {
+    .planning-dialog-overlay {
+        padding: 14px;
+    }
+
+    .planning-dialog-card {
+        width: 100%;
+        padding: 24px 20px 22px;
+        border-radius: 26px;
+    }
+
+    .planning-dialog-close {
+        top: 14px;
+        right: 14px;
+
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+
+        font-size: 26px;
+    }
+
+    .planning-dialog-confirm-header {
+        grid-template-columns: 1fr;
+        gap: 16px;
+
+        padding-right: 52px;
+        margin-bottom: 20px;
+    }
+
+    .planning-dialog-confirm-badge {
+        width: 72px;
+        height: 72px;
+        border-radius: 22px;
+
+        font-size: 40px;
+    }
+
+    .planning-dialog-confirm-headings h3 {
+        font-size: 30px;
+    }
+
+    .planning-dialog-confirm-headings p {
+        font-size: 16px;
+    }
+
+    .planning-dialog-confirm-summary-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .planning-dialog-confirm-summary-item strong {
+        text-align: left;
+    }
+
+    .planning-dialog-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .planning-dialog-primary,
+    .planning-dialog-secondary {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .planning-dialog-card:not(.planning-dialog-confirm) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- BLOCK 14.10 — GOAL CONTRIBUTION DIALOG ---------- */
+
+.planning-goal-contribution-dialog {
+    display: block !important;
+    grid-template-columns: none !important;
+
+    width: min(100%, 640px) !important;
+    padding: 34px 36px 30px !important;
+}
+
+.planning-goal-contribution-header {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 22px !important;
+
+    padding-right: 64px !important;
+    margin-bottom: 26px !important;
+}
+
+.planning-goal-contribution-icon {
+    display: grid !important;
+    place-items: center !important;
+
+    width: 88px !important;
+    height: 88px !important;
+
+    border: 1px solid color-mix(in srgb, var(--goal-color, #2568ff) 22%, #dbe7f7) !important;
+    border-radius: 28px !important;
+    background: var(--goal-soft, #eaf3ff) !important;
+
+    color: var(--goal-color, #2568ff) !important;
+    font-size: 42px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+
+    box-shadow: 0 14px 28px rgba(31, 107, 255, 0.08) !important;
+}
+
+.planning-goal-contribution-heading {
+    min-width: 0 !important;
+}
+
+.planning-goal-contribution-heading h3 {
+    margin: 0 !important;
+
+    color: #06143a !important;
+    font-size: clamp(34px, 3vw, 46px) !important;
+    line-height: 0.98 !important;
+    font-weight: 950 !important;
+    letter-spacing: -0.055em !important;
+
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.planning-goal-contribution-heading p {
+    margin: 10px 0 0 !important;
+
+    color: #5d6d8e !important;
+    font-size: 18px !important;
+    line-height: 1.25 !important;
+    font-weight: 850 !important;
+
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.planning-goal-contribution-field {
+    display: grid !important;
+    gap: 10px !important;
+
+    margin: 0 0 16px !important;
+}
+
+.planning-goal-contribution-field span {
+    display: block !important;
+
+    color: #5d6d8e !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+}
+
+.planning-goal-contribution-field input {
+    width: 100% !important;
+    min-height: 76px !important;
+    padding: 0 22px !important;
+
+    border: 1px solid #d7e3f3 !important;
+    border-radius: 24px !important;
+    background: #ffffff !important;
+
+    color: #06143a !important;
+    font-size: 34px !important;
+    line-height: 1 !important;
+    font-weight: 950 !important;
+    outline: none !important;
+
+    box-shadow: none !important;
+}
+
+.planning-goal-contribution-field input:focus {
+    border-color: #2568ff !important;
+    box-shadow: 0 0 0 5px rgba(37, 104, 255, 0.13) !important;
+}
+
+.planning-goal-contribution-field input::placeholder {
+    color: #8a96ad !important;
+    font-weight: 850 !important;
+}
+
+.planning-goal-contribution-error {
+    display: none !important;
+
+    margin: 0 0 18px !important;
+    padding: 13px 16px !important;
+
+    border: 1px solid rgba(255, 49, 88, 0.22) !important;
+    border-radius: 16px !important;
+    background: rgba(255, 49, 88, 0.08) !important;
+
+    color: #ff3158 !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    font-weight: 900 !important;
+}
+
+.planning-goal-contribution-error.is-visible {
+    display: block !important;
+}
+
+.planning-goal-contribution-dialog .planning-dialog-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 14px !important;
+
+    margin-top: 28px !important;
+}
+
+.planning-goal-contribution-dialog .planning-dialog-primary,
+.planning-goal-contribution-dialog .planning-dialog-secondary {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 64px !important;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .planning-goal-contribution-dialog {
+        padding: 24px 20px 22px !important;
+        border-radius: 26px !important;
+    }
+
+    .planning-goal-contribution-header {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+
+        padding-right: 52px !important;
+        margin-bottom: 22px !important;
+    }
+
+    .planning-goal-contribution-icon {
+        width: 72px !important;
+        height: 72px !important;
+        border-radius: 22px !important;
+        font-size: 36px !important;
+    }
+
+    .planning-goal-contribution-heading h3 {
+        font-size: 30px !important;
+    }
+
+    .planning-goal-contribution-heading p {
+        font-size: 16px !important;
+    }
+
+    .planning-goal-contribution-field input {
+        min-height: 62px !important;
+        font-size: 24px !important;
+    }
+
+    .planning-goal-contribution-dialog .planning-dialog-actions {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* ---------- BLOCK 14.11 — DANGER CONFIRM BUTTON ---------- */
+
+.planning-dialog-confirm .planning-dialog-primary {
+    background: linear-gradient(135deg, #ff3158 0%, #e11d48 100%);
+    color: #ffffff;
+    box-shadow: 0 18px 34px rgba(255, 49, 88, 0.24);
+}
+
+.planning-dialog-confirm .planning-dialog-primary:hover {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    transform: translateY(-1px);
+}
+
+.planning-dialog-confirm .planning-dialog-confirm-badge {
+    background: #fff0f3;
+    color: #ff3158;
+}
+
+/* ==================================================
+   BLOCK 04.6 — KPI ICON POLISH
+================================================== */
+
+body[data-page="planningPage"] .planning-kpi-icon {
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+body[data-page="planningPage"] .planning-kpi-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.34), transparent 52%);
+}
+
+body[data-page="planningPage"] .planning-kpi-green .planning-kpi-icon {
+    width: 50px;
+    min-width: 50px;
+    height: 50px;
+    border-radius: 18px;
+    border: 1px solid rgba(20, 150, 98, 0.13);
+    background: linear-gradient(135deg, #d7f2e1 0%, #c2e7d1 100%);
+    color: #149662;
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.48),
+            0 8px 18px rgba(20, 150, 98, 0.08);
+}
+
+body[data-page="planningPage"] .planning-kpi-green .planning-kpi-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-icon {
+    width: 50px;
+    min-width: 50px;
+    height: 50px;
+    border-radius: 18px;
+    border: 1px solid rgba(124, 88, 217, 0.13);
+    background: linear-gradient(135deg, #efdfff 0%, #dcc1ff 100%);
+    color: #7b57d8;
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.52),
+            0 8px 18px rgba(123, 87, 216, 0.08);
+}
+
+body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+@media (max-width: 1500px) {
+    body[data-page="planningPage"] .planning-kpi-green .planning-kpi-icon,
+    body[data-page="planningPage"] .planning-kpi-purple .planning-kpi-icon {
+        width: 47px;
+        min-width: 47px;
+        height: 47px;
+        border-radius: 17px;
+    }
+}

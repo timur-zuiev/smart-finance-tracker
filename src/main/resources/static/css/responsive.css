@@ -1,0 +1,278 @@
+/* ==============================================================================================================================
+   RESPONSIVE.CSS
+   Global responsive layout rules for Smart Finance Tracker.
+
+   Responsibilities:
+   1. Adjust shared layout spacing on smaller screens
+   2. Control common grid behavior for dashboard, wallets, family and profile pages
+   3. Keep page-specific responsive rules in their own CSS files
+   4. Provide shared mobile layout fallbacks
+============================================================================================================================== */
+
+/* ==============================================================================================================================
+   CSS BLOCK 1 — LARGE SCREENS
+   Layout adjustments for desktop and large notebook screens.
+============================================================================================================================== */
+@media (max-width: 1440px) {
+    .main-content {
+        padding-inline: 20px;
+    }
+
+    .dashboard-reference-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(300px, 0.78fr);
+        gap: 14px;
+    }
+
+    .dashboard-reference-layout > .card,
+    .dashboard-main-wallets-card {
+        padding: 18px;
+    }
+
+    .dashboard-wallet-preview {
+        min-height: 126px;
+        padding: 14px 16px 12px;
+    }
+
+    .wallet-action-btn {
+        font-size: 11px;
+        padding-inline: 6px;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 2 — MEDIUM SCREENS
+   Two-column layout fallbacks for medium desktop screens.
+============================================================================================================================== */
+@media (max-width: 1280px) {
+    .dashboard-reference-layout,
+    .wallets-layout,
+    .family-main-grid,
+    .profile-reference-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .family-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-category-card {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-wallets-grid,
+    .wallets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .compact-transaction-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .transaction-field-amount,
+    .transaction-field-description {
+        grid-column: span 1;
+    }
+
+    .transaction-filters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .family-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .family-personal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 3 — TABLETS
+   Single-column layout fallbacks for tablet screens.
+============================================================================================================================== */
+@media (max-width: 980px) {
+    .page-header,
+    .wallets-reference-header,
+    .family-reference-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #summary,
+    .dashboard-kpi-grid,
+    .family-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-reference-layout,
+    .wallets-layout,
+    .family-main-grid,
+    .profile-reference-grid,
+    .profile-auth-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-wallets-grid,
+    .wallets-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .family-expense-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-status-body {
+        grid-template-columns: 92px minmax(0, 1fr);
+    }
+
+    .profile-status-actions {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-avatar-large {
+        width: 86px;
+        height: 86px;
+        font-size: 38px;
+    }
+
+    .profile-welcome-body {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .profile-checkmark {
+        width: 66px;
+        height: 66px;
+        font-size: 32px;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 4 — PHONES
+   Mobile layout rules for compact screens.
+============================================================================================================================== */
+@media (max-width: 720px) {
+    .main-content {
+        padding: 18px 14px 42px;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    .page-header p {
+        font-size: 14px;
+    }
+
+    #summary,
+    .dashboard-kpi-grid,
+    .family-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compact-transaction-form,
+    .transaction-filters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-reference-layout > .card,
+    .dashboard-main-wallets-card,
+    .wallets-grid-card,
+    .add-transfer-card,
+    .transfers-main-card,
+    .family-members-card,
+    .family-goals-card,
+    .family-expenses-card,
+    .family-activity-card,
+    .family-budget-chart-card,
+    .profile-status-card,
+    .profile-welcome-card,
+    .profile-data-card,
+    .profile-security-card,
+    .profile-interface-card,
+    .profile-privacy-card,
+    .login-card,
+    .register-card,
+    .forgot-password-card,
+    .reset-password-card {
+        padding: 16px;
+    }
+
+    .dashboard-recent-list li,
+    #transactionList li,
+    #transferList li {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+
+    .transaction-amount-box {
+        grid-column: 2;
+        justify-items: start;
+    }
+
+    .family-goal-row {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+
+    .family-goal-row b {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .profile-info-row,
+    .profile-settings-row {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+
+    .profile-info-row button,
+    .profile-settings-row > b,
+    .profile-switch,
+    .profile-language-button,
+    .profile-protected,
+    .profile-privacy-card button {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .profile-status-body {
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .profile-status-actions {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 5 — VERY SMALL PHONES
+   Extra layout fixes for the narrowest screens.
+============================================================================================================================== */
+@media (max-width: 420px) {
+    .dashboard-date-pill,
+    .family-primary-btn,
+    .family-secondary-btn,
+    .wallets-add-btn {
+        width: 100%;
+    }
+
+    .card-header-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wallets-balance-toolbar {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .wallets-total-box {
+        min-width: 0;
+    }
+
+    #summary .summary-card p,
+    .summary-card p {
+        font-size: 26px;
+    }
+}

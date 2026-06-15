@@ -1,0 +1,3861 @@
+/* ==============================================================================================================================
+   FAMILY.CSS
+   Family / Control page styles for Smart Finance Tracker.
+
+   Responsibilities:
+   1. Style the Family page container, header and top KPI area
+   2. Style participant switching, profile and invite cards
+   3. Style goals, activity charts, category analytics and budget details
+   4. Style recent operations, recurring payments and all related modals
+   5. Provide Family-specific responsive rules
+============================================================================================================================== */
+
+/* ==============================================================================================================================
+   CSS BLOCK 01 — PAGE
+   Color variables and main page container.
+============================================================================================================================== */
+
+body[data-page="familyPage"] {
+    --family-text: #07142f;
+    --family-muted: #61708f;
+    --family-soft: #f7faff;
+    --family-line: #e2eaf6;
+
+    --family-blue: #2568ff;
+    --family-blue-soft: #eef4ff;
+
+    --family-green: #00a96b;
+    --family-green-soft: #e9f9f1;
+
+    --family-red: #ff3158;
+    --family-red-soft: #fff0f3;
+
+    --family-profile-bg: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+    --family-profile-border: #cfe0f7;
+    --family-profile-shadow: 0 18px 38px rgba(31, 84, 158, 0.075);
+
+    --family-goals-bg: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    --family-invite-bg: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+    --family-activity-bg: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    --family-expense-bg: linear-gradient(135deg, #ffffff 0%, #f3fbf8 100%);
+
+    --family-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+body[data-page="familyPage"] #familyPage {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+
+    display: grid;
+    gap: 18px;
+
+    color: var(--family-text);
+}
+
+body[data-page="familyPage"] #familyPage * {
+    box-sizing: border-box;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 02 — HEADER
+   Page title and description without a card frame.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-header-clean {
+    min-width: 0;
+    padding: 4px 0 4px 8px;
+
+    display: grid;
+    align-content: center;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-header-clean h1 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: clamp(38px, 3.1vw, 54px);
+    line-height: 0.95;
+    font-weight: 950;
+    letter-spacing: -0.055em;
+}
+
+body[data-page="familyPage"] .family-header-clean p {
+    max-width: 520px;
+    margin: 0;
+
+    color: var(--family-muted);
+    font-size: 16px;
+    line-height: 1.32;
+    font-weight: 820;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 03 — TOP ROW
+   Top grid: page header on the left and compact KPI cards on the right.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-top-row {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.58fr) minmax(0, 2.42fr);
+    align-items: center;
+    gap: 18px;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 04 — PROFILE SWITCHER
+   Compact participant selector inside the selected participant profile card.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-profile-header {
+    align-items: center;
+}
+
+body[data-page="familyPage"] .family-profile-switcher {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+
+    max-width: min(100%, 320px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(37, 104, 255, 0.28) transparent;
+}
+
+body[data-page="familyPage"] .family-profile-switcher::-webkit-scrollbar {
+    height: 5px;
+}
+
+body[data-page="familyPage"] .family-profile-switcher::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="familyPage"] .family-profile-switcher::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(37, 104, 255, 0.24);
+}
+
+body[data-page="familyPage"] .family-profile-child-icon,
+body[data-page="familyPage"] .family-profile-add-circle {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+    border: 1px solid #d7e3f4;
+    border-radius: 16px;
+    background: #ffffff;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-profile-child-icon span {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: #eef4ff;
+
+    color: var(--family-blue);
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-profile-child-icon.is-active {
+    border-color: rgba(37, 104, 255, 0.48);
+    background: #eef4ff;
+    box-shadow: 0 8px 18px rgba(37, 104, 255, 0.14);
+}
+
+body[data-page="familyPage"] .family-profile-child-icon.is-active span {
+    background: linear-gradient(135deg, #2568ff, #2f82ff);
+    color: #ffffff;
+}
+
+body[data-page="familyPage"] .family-profile-add-circle {
+    color: var(--family-blue);
+}
+
+body[data-page="familyPage"] .family-profile-add-circle span {
+    font-size: 23px;
+    line-height: 1;
+    font-weight: 650;
+}
+
+body[data-page="familyPage"] .family-profile-add-circle:hover,
+body[data-page="familyPage"] .family-profile-child-icon:hover {
+    border-color: rgba(37, 104, 255, 0.45);
+    background: #f6f9ff;
+    transform: translateY(-1px);
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 05 — KPI CARDS
+   Balance, income and expense cards for the selected participant.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-kpi-card {
+    min-height: 98px;
+    padding: 16px 18px;
+
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 22px;
+    box-shadow: 0 10px 24px rgba(31, 84, 158, 0.052);
+}
+
+body[data-page="familyPage"] .family-kpi-blue {
+    background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+}
+
+body[data-page="familyPage"] .family-kpi-green {
+    background: linear-gradient(135deg, #ffffff 0%, #e9f9f1 100%);
+}
+
+body[data-page="familyPage"] .family-kpi-red {
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f3 100%);
+}
+
+body[data-page="familyPage"] .family-kpi-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 15px;
+    font-size: 19px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-kpi-card p {
+    margin: 0 0 6px;
+
+    color: var(--family-muted);
+    font-size: 13px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-kpi-card strong {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: clamp(22px, 1.45vw, 28px);
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.045em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-kpi-card em {
+    display: block;
+    margin-top: 6px;
+
+    overflow: hidden;
+    color: var(--family-muted);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 850;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+body[data-page="familyPage"] .family-kpi-blue .family-kpi-icon {
+    background: linear-gradient(135deg, #eaf2ff, #dce8ff);
+    color: var(--family-blue);
+}
+
+body[data-page="familyPage"] .family-kpi-green .family-kpi-icon {
+    background: linear-gradient(135deg, #e9f9f1, #d8f6e7);
+    color: var(--family-green);
+}
+
+body[data-page="familyPage"] .family-kpi-red .family-kpi-icon {
+    background: linear-gradient(135deg, #fff0f3, #ffe1e8);
+    color: var(--family-red);
+}
+
+body[data-page="familyPage"] .family-kpi-blue strong {
+    color: var(--family-blue);
+}
+
+body[data-page="familyPage"] .family-kpi-green strong {
+    color: var(--family-green);
+}
+
+body[data-page="familyPage"] .family-kpi-red strong {
+    color: var(--family-red);
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 06 — COMMON CARDS / GRIDS
+   Shared cards, main grids, section headers and reusable buttons.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .card {
+    min-width: 0;
+    padding: 20px;
+
+    border: 1px solid var(--family-line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--family-shadow);
+}
+
+body[data-page="familyPage"] .family-main-grid {
+    display: grid;
+    grid-template-columns: minmax(330px, 0.86fr) minmax(440px, 1.14fr);
+    align-items: start;
+    gap: 16px;
+}
+
+body[data-page="familyPage"] .family-analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
+}
+
+
+body[data-page="familyPage"] .card-header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .card-header h2,
+body[data-page="familyPage"] .card-header-row h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 22px;
+    line-height: 1.08;
+    font-weight: 950;
+    letter-spacing: -0.02em;
+}
+
+body[data-page="familyPage"] .card-header p,
+body[data-page="familyPage"] .card-header-row p {
+    margin: 7px 0 0;
+
+    color: var(--family-muted);
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 750;
+}
+
+body[data-page="familyPage"] .dashboard-link-btn,
+body[data-page="familyPage"] .family-wide-link {
+    min-height: 38px;
+    padding: 0 14px;
+
+    border: 1px solid #d7e3f4;
+    border-radius: 12px;
+    background: #ffffff;
+
+    color: var(--family-blue);
+    font-size: 13px;
+    font-weight: 950;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .dashboard-link-btn:hover,
+body[data-page="familyPage"] .family-wide-link:hover {
+    border-color: rgba(37, 104, 255, 0.36);
+    background: var(--family-blue-soft);
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 06.1 — CUSTOM MESSAGE DIALOG
+   Translated Family page message dialog used instead of browser alert().
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-message-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+    background: rgba(7, 20, 47, 0.42);
+    backdrop-filter: blur(8px);
+}
+
+body[data-page="familyPage"] .family-message-card {
+    width: min(440px, 100%);
+    padding: 22px;
+
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 28px 70px rgba(7, 20, 47, 0.22);
+}
+
+body[data-page="familyPage"] .family-message-icon {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 18px;
+    background: var(--family-blue-soft);
+    color: var(--family-blue);
+
+    font-size: 24px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-message-error .family-message-icon {
+    background: var(--family-red-soft);
+    color: var(--family-red);
+}
+
+body[data-page="familyPage"] .family-message-success .family-message-icon {
+    background: var(--family-green-soft);
+    color: var(--family-green);
+}
+
+body[data-page="familyPage"] .family-message-content {
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-message-content h3 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -0.025em;
+}
+
+body[data-page="familyPage"] .family-message-content p {
+    margin: 8px 0 0;
+
+    color: var(--family-muted);
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+body[data-page="familyPage"] .family-message-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: flex-end;
+}
+
+body[data-page="familyPage"] .family-message-primary {
+    min-height: 42px;
+    padding: 0 18px;
+
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2568ff, #2f82ff);
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 950;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.18);
+}
+
+body[data-page="familyPage"] .family-message-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(37, 104, 255, 0.22);
+}
+
+body[data-page="familyPage"] .family-confirm-actions {
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-message-secondary,
+body[data-page="familyPage"] .family-message-danger {
+    min-height: 42px;
+    padding: 0 18px;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+    font-weight: 950;
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-message-secondary {
+    border: 1px solid #dbe7f7;
+    background: #ffffff;
+    color: var(--family-muted);
+}
+
+body[data-page="familyPage"] .family-message-danger {
+    border: 0;
+    background: linear-gradient(135deg, #ff3158, #ff4f72);
+    color: #ffffff;
+    box-shadow: 0 10px 20px rgba(255, 49, 88, 0.18);
+}
+
+body[data-page="familyPage"] .family-message-secondary:hover {
+    background: #f8fbff;
+}
+
+body[data-page="familyPage"] .family-message-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(255, 49, 88, 0.23);
+}
+
+@media (max-width: 640px) {
+    body[data-page="familyPage"] .family-message-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    body[data-page="familyPage"] .family-message-actions {
+        justify-content: stretch;
+    }
+
+    body[data-page="familyPage"] .family-message-primary,
+    body[data-page="familyPage"] .family-message-secondary,
+    body[data-page="familyPage"] .family-message-danger {
+        width: 100%;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 07 — PROFILE + INVITE
+   Left column: selected participant profile and invite card.
+============================================================================================================================== */
+
+/* ==============================================================================================================================
+   CSS BLOCK 07.1 — LEFT STACK
+   Shared container for profile and invite cards.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-left-stack {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-profile-card,
+body[data-page="familyPage"] .family-invite-card {
+    border-radius: 24px;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 07.2 — PROFILE CARD
+   Profile card: avatar, name, email and parent connection status.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-profile-card {
+    padding: 16px 20px;
+
+    border: 1px solid var(--family-profile-border);
+    background: var(--family-profile-bg);
+    box-shadow:
+            var(--family-profile-shadow),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body[data-page="familyPage"] .family-profile-static {
+    margin-top: 12px;
+    padding: 0;
+
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 14px;
+
+    min-height: 62px;
+}
+
+body[data-page="familyPage"] .family-selected-avatar {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 16px;
+    background: #eef4ff;
+
+    color: var(--family-blue);
+    font-size: 24px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-profile-static-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+body[data-page="familyPage"] .family-profile-static-info strong {
+    color: var(--family-text);
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-profile-static-info small {
+    color: var(--family-muted);
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-profile-static .family-parent-status {
+    grid-column: 2;
+    justify-self: start;
+
+    max-width: 100%;
+    min-height: 24px;
+    padding: 0 10px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border-radius: 999px;
+
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 850;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-parent-status-active {
+    border: 1px solid rgba(0, 169, 107, 0.24);
+    background: #ffffff;
+    color: #00895a;
+    box-shadow: 0 8px 18px rgba(0, 169, 107, 0.08);
+}
+
+body[data-page="familyPage"] .family-parent-status-empty {
+    border: 1px solid rgba(100, 114, 148, 0.18);
+    background: #ffffff;
+    color: #647294;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.035);
+}
+
+body[data-page="familyPage"] .family-remove-participant-btn {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+
+    min-height: 34px;
+    max-width: 150px;
+    padding: 0 14px;
+
+    overflow: hidden;
+    border: 1px solid rgba(255, 49, 88, 0.24);
+    border-radius: 999px;
+    background: #ffffff;
+
+    color: var(--family-red);
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 950;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+    box-shadow: 0 8px 18px rgba(255, 49, 88, 0.06);
+}
+
+body[data-page="familyPage"] .family-remove-participant-btn:hover {
+    background: var(--family-red-soft);
+    border-color: rgba(255, 49, 88, 0.34);
+    transform: translateY(-1px);
+}
+
+body[data-page="familyPage"] .family-remove-participant-btn[hidden] {
+    display: none;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 07.3 — INVITE CARD + INBOX
+   Invite form, inbox button and pending invites modal.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-invite-card {
+    padding: 18px 20px;
+
+    background: var(--family-invite-bg);
+}
+
+body[data-page="familyPage"] .family-invite-card .card-header h2 {
+    font-size: 22px;
+}
+
+body[data-page="familyPage"] .family-invite-card .card-header p {
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+body[data-page="familyPage"] .family-invite-form {
+    margin-top: 16px;
+}
+
+body[data-page="familyPage"] .family-invite-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(128px, 160px);
+    gap: 12px;
+}
+
+body[data-page="familyPage"] .family-invite-row input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 15px;
+    background: #ffffff;
+
+    color: var(--family-text);
+    font-size: 14px;
+    font-weight: 850;
+    outline: none;
+}
+
+body[data-page="familyPage"] .family-invite-row input::placeholder {
+    color: #7a86a3;
+    font-weight: 750;
+}
+
+body[data-page="familyPage"] .family-invite-row input:focus {
+    border-color: rgba(37, 104, 255, 0.65);
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.1);
+}
+
+body[data-page="familyPage"] .family-invite-row button {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 18px;
+
+    border: 0;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #2568ff, #2f82ff);
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 950;
+    white-space: nowrap;
+
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.18);
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-invite-row button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 24px rgba(37, 104, 255, 0.22);
+}
+
+body[data-page="familyPage"] .family-invite-header {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-inbox-btn {
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #ffffff;
+
+    color: var(--family-blue);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-inbox-badge {
+    display: none;
+
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+
+    border-radius: 999px;
+    background: var(--family-red);
+
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 950;
+    line-height: 18px;
+    text-align: center;
+}
+
+body[data-page="familyPage"] .family-inbox-badge.is-visible {
+    display: block;
+}
+
+body[data-page="familyPage"] .family-inbox-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+
+    display: none;
+    place-items: center;
+
+    padding: 24px;
+    background: rgba(7, 20, 47, 0.42);
+    backdrop-filter: blur(8px);
+}
+
+body[data-page="familyPage"] .family-inbox-modal.is-open {
+    display: grid;
+}
+
+body[data-page="familyPage"] .family-inbox-modal-card {
+    width: min(460px, 100%);
+    padding: 20px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 28px 70px rgba(7, 20, 47, 0.22);
+}
+
+body[data-page="familyPage"] .family-inbox-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 16px;
+}
+
+body[data-page="familyPage"] .family-inbox-modal-header h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 24px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-inbox-close {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 13px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 24px;
+    font-weight: 850;
+    cursor: pointer;
+}
+
+
+body[data-page="familyPage"] .family-inbox-list {
+    display: grid;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-inbox-list p {
+    margin: 0;
+    padding: 12px;
+
+    border-radius: 14px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-invite-message {
+    padding: 12px;
+
+    display: grid;
+    gap: 10px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+body[data-page="familyPage"] .family-invite-message strong {
+    color: var(--family-text);
+    font-size: 14px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-invite-message small {
+    color: var(--family-muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body[data-page="familyPage"] .family-invite-actions {
+    display: flex;
+    gap: 8px;
+}
+
+body[data-page="familyPage"] .family-invite-actions button {
+    height: 32px;
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: 11px;
+
+    font-size: 12px;
+    font-weight: 950;
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-invite-accept {
+    background: var(--family-blue);
+    color: #ffffff;
+}
+
+body[data-page="familyPage"] .family-invite-decline {
+    background: #eef4ff;
+    color: var(--family-blue);
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 08 — LISTS / BASE ROWS
+   Base lists, participant rows, icons and small action buttons.
+============================================================================================================================== */
+
+/* Subblock 8.1 — connected children container */
+body[data-page="familyPage"] .family-connected-children {
+    margin-top: 12px;
+}
+
+/* Subblock 8.2 — small title inside the list */
+body[data-page="familyPage"] .family-small-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+body[data-page="familyPage"] .family-small-title strong {
+    color: var(--family-text);
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-small-title span {
+    color: var(--family-muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Subblock 8.3 — list style reset */
+body[data-page="familyPage"] .family-member-list,
+body[data-page="familyPage"] .family-activity-list,
+body[data-page="familyPage"] .family-detail-list,
+body[data-page="familyPage"] .family-budget-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body[data-page="familyPage"] .family-member-list li,
+body[data-page="familyPage"] .family-activity-list li,
+body[data-page="familyPage"] .family-detail-list li,
+body[data-page="familyPage"] .family-budget-list li {
+    margin-bottom: 9px;
+}
+
+body[data-page="familyPage"] .family-member-list li:last-child,
+body[data-page="familyPage"] .family-activity-list li:last-child,
+body[data-page="familyPage"] .family-detail-list li:last-child,
+body[data-page="familyPage"] .family-budget-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Subblock 8.4 — child row in the list */
+body[data-page="familyPage"] .family-member-row {
+    min-height: 60px;
+    padding: 10px;
+
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid var(--family-line);
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+/* Subblock 8.5 — row icons */
+body[data-page="familyPage"] .family-member-avatar,
+body[data-page="familyPage"] .family-detail-icon {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    background: var(--family-blue-soft);
+
+    color: var(--family-blue);
+    font-weight: 950;
+}
+
+/* Subblock 8.6 — child row text */
+body[data-page="familyPage"] .family-member-row div {
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-member-row strong {
+    display: block;
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 13px;
+    font-weight: 950;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-member-row small {
+    display: block;
+    overflow: hidden;
+    margin-top: 3px;
+
+    color: var(--family-muted);
+    font-size: 12px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Subblock 8.7 — small action buttons */
+body[data-page="familyPage"] .family-member-open-btn,
+body[data-page="familyPage"] .family-mini-action {
+    min-height: 34px;
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: 11px;
+    background: var(--family-blue-soft);
+
+    color: var(--family-blue);
+    font-size: 12px;
+    font-weight: 950;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-member-open-btn:hover,
+body[data-page="familyPage"] .family-mini-action:hover {
+    background: #dfeaff;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09 — GOALS
+   Selected participant goals: preview, actions, progress and modals.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goals-card {
+    overflow: hidden;
+
+    background: var(--family-goals-bg);
+}
+
+body[data-page="familyPage"] .family-goals-card .card-header-row {
+    align-items: center;
+}
+
+body[data-page="familyPage"] .family-goals-card .dashboard-link-btn {
+    flex: 0 0 auto;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.1 — GOALS SUMMARY LAYOUT
+   Goals block grid: active goal counter and goal list.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goals-summary {
+    display: grid;
+    grid-template-columns: 122px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+
+    margin-top: 18px;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.2 — GOALS COUNTER CARD
+   Active goals counter card.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goals-number {
+    height: 118px;
+    min-height: 118px;
+    padding: 14px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #dbe3ee;
+    border-radius: 22px;
+    background: #f3f6fb;
+}
+
+body[data-page="familyPage"] .family-goals-number.has-goals {
+    border-color: rgba(37, 104, 255, 0.28);
+    background: linear-gradient(135deg, #eef4ff, #e4edff);
+}
+
+body[data-page="familyPage"] .family-goals-number.is-empty {
+    border-color: #dbe3ee;
+    background: #f3f6fb;
+}
+
+body[data-page="familyPage"] .family-goals-number span {
+    color: var(--family-text);
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+}
+
+body[data-page="familyPage"] .family-goals-number small {
+    max-width: 90px;
+    margin-top: 8px;
+
+    color: var(--family-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 900;
+    text-align: center;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.3 — GOALS PREVIEW LIST
+   Goal list inside the main card.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goals-preview {
+    display: grid;
+    gap: 10px;
+
+    max-height: 272px;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+}
+
+body[data-page="familyPage"] .family-goals-preview::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="familyPage"] .family-goals-preview::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #cbd7ea;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.4 — SINGLE GOAL CARD
+   Single goal inside the main card.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goal-row {
+    min-width: 0;
+    min-height: 92px;
+    padding: 14px 18px;
+
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 22px;
+    background: #ffffff;
+}
+
+body[data-page="familyPage"] .family-goal-icon {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 17px;
+    background: #eef4ff;
+
+    font-size: 23px;
+}
+
+body[data-page="familyPage"] .family-goal-content {
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-goal-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-goal-topline strong {
+    min-width: 0;
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 19px;
+    line-height: 1.1;
+    font-weight: 950;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.5 — GOAL ACTION BUTTONS
+   Goal edit, delete and top-up buttons.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goal-actions {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+body[data-page="familyPage"] .family-goal-edit-small-btn,
+body[data-page="familyPage"] .family-goal-delete-btn,
+body[data-page="familyPage"] .family-goal-add-money-btn {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 950;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-goal-edit-small-btn {
+    border: 1px solid #d7e3f4;
+    background: #ffffff;
+    color: var(--family-blue);
+}
+
+body[data-page="familyPage"] .family-goal-edit-small-btn:hover {
+    background: var(--family-blue-soft);
+}
+
+body[data-page="familyPage"] .family-goal-delete-btn {
+    border: 1px solid #ffd6df;
+    background: #fff0f3;
+    color: #ff3158;
+}
+
+body[data-page="familyPage"] .family-goal-delete-btn:hover {
+    background: #ffdce4;
+}
+
+body[data-page="familyPage"] .family-goal-add-money-btn {
+    border: 1px solid rgba(0, 169, 107, 0.22);
+    background: #e9f9f1;
+    color: #00895a;
+
+    font-size: 22px;
+}
+
+body[data-page="familyPage"] .family-goal-add-money-btn:hover {
+    background: #d8f6e7;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.6 — GOAL PROGRESS
+   Goal progress bar and percentage on the right.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goal-progress-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+
+    margin-top: 11px;
+}
+
+body[data-page="familyPage"] .family-goal-progress {
+    height: 8px;
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #e8eef8;
+}
+
+body[data-page="familyPage"] .family-goal-progress i {
+    display: block;
+    height: 100%;
+
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--family-blue), var(--family-green));
+}
+
+body[data-page="familyPage"] .family-goal-progress-line b {
+    color: var(--family-blue);
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.7 — GOAL COLLECTED TEXT
+   Saved amount text below the progress bar.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goal-collected {
+    margin: 8px 0 0;
+
+    color: var(--family-muted);
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 850;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.8 — GOALS EMPTY STATE
+   Empty state when there are no goals.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goals-empty-state {
+    width: 100%;
+    min-height: 178px;
+    padding: 24px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 24px;
+    background:
+            radial-gradient(circle at 15% 20%, rgba(37, 104, 255, 0.08), transparent 32%),
+            linear-gradient(135deg, #ffffff 0%, #f6f9ff 100%);
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body[data-page="familyPage"] .family-goals-empty-icon {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 22px;
+    background: linear-gradient(135deg, #eef4ff, #e4edff);
+
+    font-size: 28px;
+
+    box-shadow: 0 10px 20px rgba(37, 104, 255, 0.1);
+}
+
+body[data-page="familyPage"] .family-goals-empty-state strong {
+    display: block;
+
+    color: var(--family-text);
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-goals-empty-state p {
+    margin: 8px 0 0;
+
+    color: var(--family-muted);
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 850;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.9 — WIDE LINK
+   Wide button for viewing all goals.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-wide-link {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.10 — GOALS LIST MODAL
+   Modal with all goals for the selected participant.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-goals-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3200;
+
+    display: none;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(7, 20, 47, 0.42);
+    backdrop-filter: blur(8px);
+}
+
+body[data-page="familyPage"] .family-goals-modal.is-open {
+    display: grid;
+}
+
+body[data-page="familyPage"] .family-goals-modal-card {
+    width: min(640px, 100%);
+    max-height: 80vh;
+    overflow-y: auto;
+
+    padding: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 28px;
+    background: #ffffff;
+
+    box-shadow: 0 28px 70px rgba(7, 20, 47, 0.22);
+}
+
+body[data-page="familyPage"] .family-goals-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+body[data-page="familyPage"] .family-goals-modal-header h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-goals-modal-header button {
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 24px;
+    font-weight: 900;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-goals-modal-list {
+    display: grid;
+    gap: 12px;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.11 — MODAL GOAL ITEM
+   Single goal inside the all-goals modal.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-modal-goal-item {
+    padding: 14px 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 22px;
+    background: #ffffff;
+}
+
+body[data-page="familyPage"] .family-modal-goal-content {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+}
+
+body[data-page="familyPage"] .family-modal-goal-icon {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 17px;
+    background: #eef4ff;
+
+    font-size: 23px;
+}
+
+body[data-page="familyPage"] .family-modal-goal-body {
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-modal-goal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-bottom: 11px;
+}
+
+body[data-page="familyPage"] .family-modal-goal-top strong {
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 19px;
+    font-weight: 950;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-modal-goal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body[data-page="familyPage"] .family-goal-edit-btn,
+body[data-page="familyPage"] .family-modal-goal-delete-btn {
+    height: 34px;
+    padding: 0 12px;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 950;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-goal-edit-btn {
+    border: 1px solid #d7e3f4;
+    background: #ffffff;
+    color: var(--family-blue);
+}
+
+body[data-page="familyPage"] .family-modal-goal-delete-btn {
+    border: 1px solid #ffd6df;
+    background: #fff0f3;
+    color: #ff3158;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.12 — MODAL GOAL PROGRESS
+   Progress bar inside the all-goals modal.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-modal-goal-progress-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 8px;
+}
+
+body[data-page="familyPage"] .family-modal-goal-progress {
+    height: 8px;
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #e8eef8;
+}
+
+body[data-page="familyPage"] .family-modal-goal-progress i {
+    display: block;
+    height: 100%;
+
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--family-blue), var(--family-green));
+}
+
+body[data-page="familyPage"] .family-modal-goal-progress-line b {
+    color: var(--family-blue);
+    font-size: 18px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-modal-goal-item small {
+    display: block;
+
+    color: var(--family-muted);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.13 — ADD / EDIT GOAL MODAL
+   Add/edit goal modal.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-add-goal-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3400;
+
+    display: none;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(7, 20, 47, 0.42);
+    backdrop-filter: blur(8px);
+}
+
+body[data-page="familyPage"] .family-add-goal-modal.is-open {
+    display: grid;
+}
+
+body[data-page="familyPage"] .family-add-goal-card {
+    width: min(520px, 100%);
+    padding: 26px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 28px;
+    background: #ffffff;
+
+    box-shadow: 0 28px 70px rgba(7, 20, 47, 0.22);
+}
+
+body[data-page="familyPage"] .family-add-goal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-bottom: 22px;
+}
+
+body[data-page="familyPage"] .family-add-goal-header h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 28px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-add-goal-header p {
+    margin: 8px 0 0;
+
+    color: var(--family-muted);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+body[data-page="familyPage"] .family-add-goal-header button {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 24px;
+    font-weight: 900;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-add-goal-form {
+    display: grid;
+    gap: 18px;
+}
+
+body[data-page="familyPage"] .family-add-goal-form label {
+    display: grid;
+    gap: 10px;
+
+    color: var(--family-text);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+body[data-page="familyPage"] .family-add-goal-form input {
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: var(--family-text);
+    font-size: 15px;
+    font-weight: 850;
+
+    outline: none;
+}
+
+body[data-page="familyPage"] .family-add-goal-form input:focus {
+    border-color: rgba(37, 104, 255, 0.65);
+    box-shadow: 0 0 0 4px rgba(37, 104, 255, 0.1);
+}
+
+body[data-page="familyPage"] .family-add-goal-form button {
+    height: 56px;
+    margin-top: 4px;
+
+    border: 0;
+    border-radius: 18px;
+
+    background: linear-gradient(135deg, #2568ff, #2f82ff);
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 950;
+
+    cursor: pointer;
+
+    box-shadow: 0 14px 24px rgba(37, 104, 255, 0.22);
+
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-add-goal-form button:hover {
+    transform: translateY(-1px);
+}
+
+
+body[data-page="familyPage"] .family-add-goal-form select {
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: var(--family-text);
+    font-size: 15px;
+    font-weight: 850;
+
+    outline: none;
+}
+/* ==============================================================================================================================
+   CSS BLOCK 09.14 — DELETE GOAL MODAL
+   Delete goal confirmation modal.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-delete-goal-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 3500;
+
+    display: none;
+    place-items: center;
+
+    padding: 24px;
+
+    background: rgba(7, 20, 47, 0.42);
+    backdrop-filter: blur(10px);
+}
+
+body[data-page="familyPage"] .family-delete-goal-modal.is-open {
+    display: grid;
+}
+
+body[data-page="familyPage"] .family-delete-goal-card {
+    width: min(420px, 100%);
+    padding: 26px 26px 22px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 28px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    box-shadow:
+            0 20px 55px rgba(7, 20, 47, 0.18),
+            0 4px 14px rgba(7, 20, 47, 0.06);
+}
+
+body[data-page="familyPage"] .family-delete-goal-icon {
+    width: 54px;
+    height: 54px;
+
+    margin: 0 auto 16px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+            135deg,
+            #fff1f4,
+            #ffe3e9
+    );
+
+    color: #ff3158;
+
+    font-size: 24px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-delete-goal-card h2 {
+    margin: 0;
+
+    color: var(--family-text);
+
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 950;
+
+    letter-spacing: -0.03em;
+}
+
+body[data-page="familyPage"] .family-delete-goal-card p {
+    margin: 14px 0 22px;
+
+    color: var(--family-muted);
+
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] #familyDeleteGoalText strong {
+    display: block;
+
+    color: var(--family-text);
+
+    font-size: 18px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] #familyDeleteGoalText span {
+    display: inline-block;
+    margin-top: 5px;
+
+    color: var(--family-muted);
+
+    font-size: 13px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-delete-goal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+body[data-page="familyPage"] .family-delete-goal-actions button {
+    height: 48px;
+
+    border-radius: 16px;
+
+    font-size: 14px;
+    font-weight: 950;
+
+    cursor: pointer;
+
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] #familyDeleteGoalCancel {
+    border: 1px solid #dbe7f7;
+
+    background: #ffffff;
+
+    color: var(--family-muted);
+}
+
+body[data-page="familyPage"] #familyDeleteGoalCancel:hover {
+    background: #f8fbff;
+}
+
+body[data-page="familyPage"] #familyDeleteGoalConfirm {
+    border: 0;
+
+    background: linear-gradient(
+            135deg,
+            #ff3158,
+            #ff4f72
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 12px 24px rgba(255, 49, 88, 0.18);
+}
+
+body[data-page="familyPage"] #familyDeleteGoalConfirm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px rgba(255, 49, 88, 0.24);
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 09.15 — ADD MONEY MODAL
+   Add money to current goal modal.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-add-money-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3600;
+
+    display: none;
+    place-items: center;
+
+    padding: 24px;
+    background: rgba(7, 20, 47, 0.42);
+    backdrop-filter: blur(10px);
+}
+
+body[data-page="familyPage"] .family-add-money-modal.is-open {
+    display: grid;
+}
+
+body[data-page="familyPage"] .family-add-money-card {
+    width: min(420px, 100%);
+    padding: 26px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 28px;
+    background: #ffffff;
+
+    text-align: center;
+    box-shadow: 0 28px 70px rgba(7, 20, 47, 0.22);
+}
+
+body[data-page="familyPage"] .family-add-money-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 20px;
+    background: #e9f9f1;
+
+    font-size: 28px;
+}
+
+body[data-page="familyPage"] .family-add-money-card h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 24px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-add-money-card p {
+    margin: 10px 0 18px;
+
+    color: var(--family-muted);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-add-money-card input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: var(--family-text);
+    font-size: 16px;
+    font-weight: 850;
+    outline: none;
+}
+
+body[data-page="familyPage"] .family-add-money-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+body[data-page="familyPage"] .family-add-money-actions button {
+    height: 48px;
+
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 950;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] #familyAddMoneyCancel {
+    border: 1px solid #dbe7f7;
+    background: #ffffff;
+    color: var(--family-muted);
+}
+
+body[data-page="familyPage"] #familyAddMoneyConfirm {
+    border: 0;
+    background: linear-gradient(135deg, #00a96b, #24c686);
+    color: #ffffff;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 10 — MONTH ACTIVITY
+   Daily income and expense chart for the selected month.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-income-expense-card {
+    background: var(--family-activity-bg);
+}
+
+body[data-page="familyPage"] .family-month-dynamics {
+    margin-top: 18px;
+}
+
+body[data-page="familyPage"] .family-activity-panel {
+    display: grid;
+    gap: 18px;
+}
+
+body[data-page="familyPage"] .family-activity-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-activity-tabs {
+    display: inline-flex;
+    padding: 4px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 999px;
+    background: #f6f9ff;
+}
+
+body[data-page="familyPage"] .family-activity-tab {
+    height: 34px;
+    padding: 0 16px;
+
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+
+    color: var(--family-muted);
+    font-size: 13px;
+    font-weight: 950;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-activity-tab.is-active {
+    background: #ffffff;
+    color: var(--family-blue);
+    box-shadow: 0 6px 14px rgba(37, 104, 255, 0.12);
+}
+
+body[data-page="familyPage"] .family-activity-total {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+}
+
+body[data-page="familyPage"] .family-activity-total.is-expense {
+    color: var(--family-red);
+}
+
+body[data-page="familyPage"] .family-activity-total.is-income {
+    color: var(--family-green);
+}
+
+body[data-page="familyPage"] .family-activity-bars {
+    height: 150px;
+    padding: 18px 14px;
+
+    display: flex;
+    align-items: end;
+    gap: 6px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #f8fbff, #ffffff);
+    overflow: visible;
+}
+
+body[data-page="familyPage"] .family-activity-day {
+    flex: 1;
+    height: 100%;
+
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+body[data-page="familyPage"] .family-activity-day:hover {
+    z-index: 50;
+}
+
+body[data-page="familyPage"] .family-activity-bar {
+    position: relative;
+
+    width: 100%;
+    min-height: 4px;
+    max-width: 14px;
+
+    border-radius: 999px 999px 4px 4px;
+
+    cursor: pointer;
+    transition: 0.18s ease;
+}
+
+body[data-page="familyPage"] .family-activity-bar.is-empty {
+    background: #e8eef8;
+    opacity: 0.55;
+}
+
+body[data-page="familyPage"] .family-activity-bar.is-expense {
+    background: linear-gradient(180deg, #ff8ba0, var(--family-red));
+    box-shadow: 0 8px 18px rgba(255, 49, 88, 0.16);
+}
+
+body[data-page="familyPage"] .family-activity-bar.is-income {
+    background: linear-gradient(180deg, #67e8b1, var(--family-green));
+    box-shadow: 0 8px 18px rgba(0, 169, 107, 0.16);
+}
+
+body[data-page="familyPage"] .family-activity-bar:hover {
+    transform: translateY(-5px) scaleY(1.04);
+}
+
+body[data-page="familyPage"] .family-activity-tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+
+
+    min-width: 120px;
+    padding: 9px 11px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #ffffff;
+    z-index: 999;
+
+    color: var(--family-text);
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 900;
+    text-align: center;
+    white-space: nowrap;
+
+    box-shadow: 0 12px 28px rgba(7, 20, 47, 0.12);
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(6px);
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-activity-bar:hover .family-activity-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+body[data-page="familyPage"] .family-activity-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0 4px;
+}
+
+body[data-page="familyPage"] .family-activity-days span {
+    color: var(--family-muted);
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 10.8 — MONTH PICKER MODAL
+   Custom month picker modal for analytics charts.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-month-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(15, 23, 42, 0.28);
+    backdrop-filter: blur(8px);
+}
+
+body[data-page="familyPage"] .family-month-modal.is-open {
+    display: flex;
+}
+
+body[data-page="familyPage"] .family-month-card {
+    width: min(420px, calc(100vw - 32px));
+    padding: 24px;
+
+    border: 1px solid rgba(210, 224, 247, 0.95);
+    border-radius: 30px;
+
+    background: #ffffff;
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.22);
+}
+
+body[data-page="familyPage"] .family-month-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+body[data-page="familyPage"] .family-month-header strong {
+    color: #071735;
+    font-size: 26px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-month-header button {
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid #d7e4f7;
+    border-radius: 16px;
+
+    background: #f7faff;
+    color: #2568ff;
+
+    font-size: 28px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-month-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+body[data-page="familyPage"] .family-month-option {
+    height: 54px;
+
+    border: 1px solid #d7e4f7;
+    border-radius: 18px;
+
+    background: #f8fbff;
+    color: #071735;
+
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-month-option:hover {
+    border-color: #2568ff;
+    background: #eef5ff;
+    color: #2568ff;
+}
+
+body[data-page="familyPage"] .family-month-option.is-active {
+    border-color: #2568ff;
+    background: #2568ff;
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(37, 104, 255, 0.24);
+}
+
+body[data-page="familyPage"] .family-month-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+body[data-page="familyPage"] .family-month-actions button {
+    flex: 1;
+    height: 48px;
+
+    border: 1px solid #d7e4f7;
+    border-radius: 16px;
+
+    background: #ffffff;
+    color: #2568ff;
+
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] #familyMonthCurrentBtn {
+    background: #2568ff;
+    color: #ffffff;
+    border-color: #2568ff;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 11 — CATEGORY DONUT
+   Chart.js doughnut chart for expense categories, category list and total amount.
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-expenses-card {
+    background: var(--family-expense-bg);
+}
+
+body[data-page="familyPage"] .family-expense-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+
+    margin-top: 22px;
+}
+
+body[data-page="familyPage"] .family-donut {
+    width: 210px;
+    height: 210px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+}
+
+
+.family-donut-tooltip {
+    position: fixed;
+    z-index: 99999;
+
+    min-width: 250px;
+    padding: 18px 24px;
+
+    border-radius: 24px;
+    background: #0b1833;
+    color: #ffffff;
+
+    box-shadow: 0 24px 46px rgba(7, 20, 47, 0.3);
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: 0.16s ease;
+}
+
+.family-donut-tooltip.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.family-donut-tooltip strong {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+.family-donut-tooltip span {
+    display: block;
+
+    color: #dbe7ff;
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+body[data-page="familyPage"] .family-donut span,
+body[data-page="familyPage"] .family-donut small {
+    display: none;
+}
+
+body[data-page="familyPage"] .family-category-list {
+    max-height: 220px;
+    overflow-y: auto;
+
+    list-style: none;
+    margin: 0;
+    padding: 0 8px 0 0;
+}
+
+body[data-page="familyPage"] .family-category-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="familyPage"] .family-category-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #cbd7ea;
+}
+
+body[data-page="familyPage"] .family-category-list li {
+    min-height: 40px;
+
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) minmax(92px, auto);
+    align-items: center;
+    gap: 12px;
+}
+
+body[data-page="familyPage"] .family-category-list i {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+}
+
+body[data-page="familyPage"] .family-category-list strong {
+    min-width: 0;
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 15px;
+    font-weight: 950;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-category-list span {
+    min-width: 92px;
+
+    color: var(--family-text);
+    font-size: 14px;
+    font-weight: 950;
+    text-align: right;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-category-list b {
+    display: none;
+}
+
+body[data-page="familyPage"] .family-expense-total-row {
+    margin-top: 22px;
+    padding-top: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    border-top: 1px solid #e8eef8;
+}
+
+body[data-page="familyPage"] .family-expense-total-row span {
+    color: var(--family-muted);
+    font-size: 17px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-expense-total-row strong {
+    color: var(--family-text);
+    font-size: 24px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 12 — BUDGET DETAILS
+   Category budget card, preview and all-budgets modal.
+============================================================================================================================== */
+
+/* Subblock 12.1 — outer budget card */
+body[data-page="familyPage"] .family-budget-card {
+    min-height: 360px;
+    overflow: hidden;
+    padding: 18px 22px 22px;
+
+    border-top: 1px solid var(--family-line);
+    border-radius: 26px;
+    background: #ffffff;
+}
+
+/* Subblock 12.2 — budget preview list */
+body[data-page="familyPage"] .family-budget-list {
+    max-height: 218px;
+    overflow-y: auto;
+
+    display: grid;
+    gap: 10px;
+
+    padding-right: 4px;
+    margin-top: 16px;
+}
+
+body[data-page="familyPage"] .family-budget-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="familyPage"] .family-budget-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="familyPage"] .family-budget-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #cbd7ea;
+}
+
+body[data-page="familyPage"] .family-budget-list::-webkit-scrollbar-thumb:hover {
+    background: #aebdd4;
+}
+
+body[data-page="familyPage"] .family-budget-list li {
+    margin: 0;
+    padding: 0;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Subblock 12.3 — single budget row in the small card */
+body[data-page="familyPage"] .family-budget-row {
+    min-height: 66px;
+    padding: 10px 12px;
+
+    display: grid;
+    align-content: center;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.035);
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-budget-row:hover {
+    border-color: rgba(37, 104, 255, 0.28);
+    background: linear-gradient(180deg, #ffffff, #f6f9ff);
+    transform: translateY(-1px);
+}
+
+body[data-page="familyPage"] .family-budget-row-top {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-budget-row-top span {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef4ff, #e7f0ff);
+
+    font-size: 17px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body[data-page="familyPage"] .family-budget-row-top strong {
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 18px;
+    line-height: 1.05;
+    font-weight: 950;
+    letter-spacing: -0.025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-budget-row-top b {
+    color: var(--family-muted);
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* Subblock 12.4 — budget empty state */
+body[data-page="familyPage"] .family-budget-empty {
+    min-height: 150px;
+    margin-top: 16px;
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px dashed #d7e3f4;
+    border-radius: 22px;
+    background:
+            radial-gradient(circle at 20% 20%, rgba(37, 104, 255, 0.08), transparent 32%),
+            linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+
+    color: var(--family-muted);
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 850;
+    text-align: center;
+}
+
+/* Subblock 12.5 — all-budgets modal */
+body[data-page="familyPage"] .family-budget-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99984;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 28px;
+    background: rgba(7, 20, 47, 0.38);
+    backdrop-filter: blur(9px);
+}
+
+body[data-page="familyPage"] .family-budget-modal.is-open {
+    display: flex;
+}
+
+body[data-page="familyPage"] .family-budget-modal-card {
+    width: min(1080px, calc(100vw - 56px));
+    max-height: calc(100vh - 56px);
+    padding: 30px 34px;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 32px;
+    background: #ffffff;
+    box-shadow: 0 30px 80px rgba(7, 20, 47, 0.24);
+}
+
+body[data-page="familyPage"] .family-budget-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+body[data-page="familyPage"] .family-budget-modal-header h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+}
+
+body[data-page="familyPage"] .family-budget-modal-header p {
+    margin: 8px 0 0;
+
+    color: var(--family-muted);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] #familyBudgetModalClose {
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 28px;
+    font-weight: 850;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-budget-table {
+    min-height: 0;
+    overflow: auto;
+}
+
+body[data-page="familyPage"] .family-budget-table-head,
+body[data-page="familyPage"] .family-budget-table-row {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) 150px 150px 150px 190px;
+    align-items: center;
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-budget-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    padding: 0 0 14px;
+
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-budget-table-body {
+    display: grid;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-budget-table-row {
+    min-height: 64px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e4ecf7;
+
+    color: var(--family-text);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-budget-table-row span,
+body[data-page="familyPage"] .family-budget-table-row strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-budget-pill {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 14px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    border-radius: 14px;
+    background: #f1f5ff;
+
+    color: #24395f;
+    font-size: 14px;
+    font-weight: 950;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-budget-table-progress {
+    display: grid;
+    grid-template-columns: minmax(80px, 1fr) 44px;
+    align-items: center;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-budget-table-progress b {
+    color: var(--family-blue);
+    font-size: 14px;
+    font-weight: 950;
+    text-align: right;
+}
+
+body[data-page="familyPage"] .family-budget-table-empty {
+    padding: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #f8fbff;
+
+    color: var(--family-muted);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 13 — ACTIVITY MODAL + PREVIEW
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-activity-card {
+    min-height: 360px;
+    overflow: hidden;
+    padding: 18px 22px 22px;
+
+    border-top: 1px solid var(--family-line);
+    border-radius: 26px;
+    background: #ffffff;
+}
+
+body[data-page="familyPage"] .family-activity-list {
+    max-height: none;
+    overflow: visible;
+
+    display: grid;
+    gap: 0;
+
+    padding-right: 0;
+    margin-top: 14px;
+}
+
+body[data-page="familyPage"] .family-activity-list li {
+    margin: 0;
+}
+
+body[data-page="familyPage"] .family-activity-preview-row {
+    min-height: 44px;
+    padding: 7px 0 !important;
+
+    display: grid;
+    grid-template-columns: 34px minmax(82px, max-content) minmax(80px, 1fr) max-content;
+    align-items: center;
+    gap: 10px;
+
+    border: 0 !important;
+    border-bottom: 1px solid #e4ecf7 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body[data-page="familyPage"] .family-activity-preview-row .family-detail-icon {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+body[data-page="familyPage"] .family-activity-list > li,
+body[data-page="familyPage"] .family-activity-list > li * {
+    box-shadow: none !important;
+}
+
+body[data-page="familyPage"] .family-activity-list > li {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+body[data-page="familyPage"] .family-activity-list .family-activity-preview-row {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+body[data-page="familyPage"] .family-activity-preview-category {
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 14px;
+    font-weight: 950;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-activity-preview-wallet {
+    justify-self: end;
+
+    color: var(--family-muted);
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-activity-empty {
+    padding: 18px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: #ffffff;
+
+    color: #61708f;
+    font-size: 14px;
+    font-weight: 850;
+}
+
+
+body[data-page="familyPage"] .family-activity-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99980;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 28px;
+    background: rgba(7, 20, 47, 0.38);
+    backdrop-filter: blur(9px);
+}
+
+body[data-page="familyPage"] .family-activity-modal.is-open {
+    display: flex;
+}
+
+body[data-page="familyPage"] .family-activity-modal-card {
+    width: min(1180px, calc(100vw - 56px));
+    max-height: calc(100vh - 56px);
+    padding: 30px 34px;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 32px;
+    background: #ffffff;
+    box-shadow: 0 30px 80px rgba(7, 20, 47, 0.24);
+}
+
+body[data-page="familyPage"] .family-activity-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+body[data-page="familyPage"] .family-activity-modal-header h2 {
+    margin: 0;
+
+    color: #07142f;
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+}
+
+body[data-page="familyPage"] .family-activity-modal-header p {
+    margin: 8px 0 0;
+
+    color: #61708f;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] #familyActivityModalClose {
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: #61708f;
+    font-size: 28px;
+    font-weight: 850;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-activity-table {
+    min-height: 0;
+    overflow: auto;
+}
+
+body[data-page="familyPage"] .family-activity-table-head,
+body[data-page="familyPage"] .family-activity-table-row {
+    display: grid;
+    grid-template-columns: 150px 120px 190px 180px minmax(160px, 1fr) 130px;
+    align-items: center;
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-activity-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    padding: 0 0 14px;
+
+    background: #ffffff;
+
+    color: #61708f;
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-activity-table-body {
+    display: grid;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-activity-table-row {
+    min-height: 64px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e4ecf7;
+
+    color: #07142f;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-activity-table-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-activity-table-row strong {
+    justify-self: end;
+    white-space: nowrap;
+
+    font-size: 16px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-activity-type,
+body[data-page="familyPage"] .family-activity-pill {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 14px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    border-radius: 14px;
+    background: #f1f5ff;
+
+    color: #24395f;
+    font-size: 14px;
+    font-weight: 950;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-activity-type.is-expense {
+    background: #ffe2e7;
+    color: #f43f5e;
+}
+
+body[data-page="familyPage"] .family-activity-type.is-income {
+    background: #dff8ec;
+    color: #00a96b;
+}
+
+body[data-page="familyPage"] .family-activity-table-empty {
+    padding: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #f8fbff;
+
+    color: #61708f;
+    font-size: 16px;
+    font-weight: 850;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 14 — BUDGET PROGRESS
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-budget-progress {
+    height: 7px;
+    margin-top: 10px;
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #e8eef8;
+}
+
+body[data-page="familyPage"] .family-budget-progress i {
+    display: block;
+    height: 100%;
+
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--family-blue), var(--family-green));
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 15 — AMOUNT COLORS
+============================================================================================================================== */
+
+body[data-page="familyPage"] .expense-amount {
+    color: var(--family-red) !important;
+}
+
+body[data-page="familyPage"] .income-amount {
+    color: var(--family-green) !important;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 16 — HIDDEN CACHE
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-switch-card,
+body[data-page="familyPage"] .family-selected-data-cache {
+    display: none !important;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 17 — RECURRING PAYMENTS
+============================================================================================================================== */
+
+body[data-page="familyPage"] .family-recurring-card {
+    min-height: 360px;
+    overflow: hidden;
+    padding: 18px 22px 22px;
+
+    border-top: 1px solid var(--family-line);
+    border-radius: 26px;
+    background: #ffffff;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-list {
+    max-height: 218px;
+    overflow-y: auto;
+
+    display: grid;
+    gap: 10px;
+
+    padding-right: 4px;
+    margin-top: 16px;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #cbd7ea;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-list::-webkit-scrollbar-thumb:hover {
+    background: #aebdd4;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-list li {
+    margin: 0;
+    padding: 0;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-row {
+    min-height: 66px;
+    padding: 10px 12px;
+
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) max-content max-content;
+    grid-template-areas: "icon main wallet amount";
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff, #fbfdff);
+
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.035);
+    transition: 0.16s ease;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-row:hover {
+    border-color: rgba(37, 104, 255, 0.28);
+    background: linear-gradient(180deg, #ffffff, #f6f9ff);
+    transform: translateY(-1px);
+}
+
+body[data-page="familyPage"] .family-recurring-preview-icon {
+    grid-area: icon;
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef4ff, #e7f0ff);
+
+    font-size: 17px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body[data-page="familyPage"] .family-recurring-preview-main {
+    grid-area: main;
+    min-width: 0;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-main strong {
+    display: block;
+    overflow: hidden;
+
+    color: var(--family-text);
+    font-size: 18px;
+    line-height: 1.05;
+    font-weight: 950;
+    letter-spacing: -0.025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-main small {
+    display: block;
+    overflow: hidden;
+
+    margin-top: 6px;
+
+    color: var(--family-muted);
+    font-size: 13px;
+    font-weight: 850;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-wallet {
+    grid-area: wallet;
+    justify-self: end;
+
+    max-width: 105px;
+    overflow: hidden;
+
+    padding: 6px 9px;
+
+    border-radius: 999px;
+    background: #f1f5ff;
+
+    color: #52617f;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 900;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-preview-amount {
+    grid-area: amount;
+    justify-self: end;
+
+    font-size: 15px;
+    font-weight: 950;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-empty {
+    padding: 18px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-recurring-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99982;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 28px;
+    background: rgba(7, 20, 47, 0.38);
+    backdrop-filter: blur(9px);
+}
+
+body[data-page="familyPage"] .family-recurring-modal.is-open {
+    display: flex;
+}
+
+body[data-page="familyPage"] .family-recurring-modal-card {
+    width: min(1080px, calc(100vw - 56px));
+    max-height: calc(100vh - 56px);
+    padding: 30px 34px;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 32px;
+    background: #ffffff;
+    box-shadow: 0 30px 80px rgba(7, 20, 47, 0.24);
+}
+
+body[data-page="familyPage"] .family-recurring-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+body[data-page="familyPage"] .family-recurring-modal-header h2 {
+    margin: 0;
+
+    color: var(--family-text);
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+}
+
+body[data-page="familyPage"] .family-recurring-modal-header p {
+    margin: 8px 0 0;
+
+    color: var(--family-muted);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] #familyRecurringModalClose {
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 16px;
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 28px;
+    font-weight: 850;
+
+    cursor: pointer;
+}
+
+body[data-page="familyPage"] .family-recurring-table {
+    min-height: 0;
+    overflow: auto;
+}
+
+body[data-page="familyPage"] .family-recurring-table-head,
+body[data-page="familyPage"] .family-recurring-table-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 190px 170px 130px 130px;
+    align-items: center;
+    gap: 14px;
+}
+
+body[data-page="familyPage"] .family-recurring-table-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    padding: 0 0 14px;
+
+    background: #ffffff;
+
+    color: var(--family-muted);
+    font-size: 15px;
+    font-weight: 950;
+}
+
+body[data-page="familyPage"] .family-recurring-table-body {
+    display: grid;
+    gap: 10px;
+}
+
+body[data-page="familyPage"] .family-recurring-table-row {
+    min-height: 64px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e4ecf7;
+
+    color: var(--family-text);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+body[data-page="familyPage"] .family-recurring-table-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-table-row > strong {
+    justify-self: end;
+
+    font-size: 16px;
+    font-weight: 950;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-pill {
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 14px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    border-radius: 14px;
+    background: #f1f5ff;
+
+    color: #24395f;
+    font-size: 14px;
+    font-weight: 950;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="familyPage"] .family-recurring-table-empty {
+    padding: 24px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 20px;
+    background: #f8fbff;
+
+    color: var(--family-muted);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+/* ==================================================
+   BLOCK 18 — RESPONSIVE
+================================================== */
+
+@media (max-width: 1366px) {
+    body[data-page="familyPage"] #familyPage {
+        max-width: 1240px;
+        gap: 14px;
+    }
+
+    body[data-page="familyPage"] .family-top-row {
+        grid-template-columns: minmax(260px, 0.62fr) minmax(0, 2.2fr);
+        gap: 16px;
+    }
+
+    body[data-page="familyPage"] .family-header-clean {
+        padding-left: 6px;
+    }
+
+    body[data-page="familyPage"] .family-header-clean h1 {
+        font-size: clamp(32px, 2.4vw, 42px);
+    }
+
+    body[data-page="familyPage"] .family-header-clean p {
+        font-size: 14px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-grid {
+        gap: 12px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-card {
+        min-height: 94px;
+        padding: 16px;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 18px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-card strong {
+        font-size: 24px;
+    }
+
+    body[data-page="familyPage"] .card {
+        padding: 18px;
+    }
+
+    body[data-page="familyPage"] .card-header h2,
+    body[data-page="familyPage"] .card-header-row h2 {
+        font-size: 20px;
+    }
+
+
+    body[data-page="familyPage"] .family-donut {
+        width: 190px;
+        height: 190px;
+    }
+
+    body[data-page="familyPage"] .family-expense-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 22px;
+    }
+}
+
+@media (max-width: 1180px) {
+    body[data-page="familyPage"] .family-top-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body[data-page="familyPage"] .family-main-grid,
+    body[data-page="familyPage"] .family-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="familyPage"] .family-details-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    body[data-page="familyPage"] #familyPage {
+        padding: 38px 18px 34px;
+    }
+
+    body[data-page="familyPage"] .family-header-clean {
+        padding-left: 0;
+    }
+
+    body[data-page="familyPage"] .family-kpi-grid,
+    body[data-page="familyPage"] .family-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="familyPage"] .family-goals-summary,
+    body[data-page="familyPage"] .family-expense-layout {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="familyPage"] .family-donut {
+        margin: 0 auto;
+    }
+}
+
+
+@media (max-width: 1050px) {
+    body[data-page="familyPage"] .family-goals-card .card-header-row {
+        align-items: flex-start;
+    }
+
+    body[data-page="familyPage"] .family-goals-card .dashboard-link-btn {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    body[data-page="familyPage"] .family-goals-summary {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="familyPage"] .family-goals-number {
+        height: auto;
+        min-height: 86px;
+    }
+
+    body[data-page="familyPage"] .family-goals-number small {
+        max-width: none;
+    }
+
+    body[data-page="familyPage"] .family-goal-row {
+        grid-template-columns: 46px minmax(0, 1fr);
+        padding: 13px;
+        gap: 13px;
+    }
+
+    body[data-page="familyPage"] .family-goal-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 15px;
+        font-size: 21px;
+    }
+
+    body[data-page="familyPage"] .family-goal-topline {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    body[data-page="familyPage"] .family-goal-actions {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 700px) {
+    body[data-page="familyPage"] .family-header-clean h1 {
+        font-size: 36px;
+    }
+
+    body[data-page="familyPage"] .family-header-clean p {
+        font-size: 15px;
+    }
+
+    body[data-page="familyPage"] .card,
+    body[data-page="familyPage"] .family-kpi-card {
+        padding: 16px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-card {
+        grid-template-columns: 52px minmax(0, 1fr);
+        min-height: 108px;
+        gap: 14px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 19px;
+    }
+
+    body[data-page="familyPage"] .family-kpi-card strong {
+        font-size: 25px;
+    }
+
+    body[data-page="familyPage"] .card-header-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body[data-page="familyPage"] .dashboard-link-btn {
+        width: 100%;
+    }
+
+    body[data-page="familyPage"] .family-profile-switcher {
+        width: 100%;
+        max-width: 100%;
+        justify-content: flex-start;
+    }
+
+    body[data-page="familyPage"] .family-profile-static {
+        grid-template-columns: 50px minmax(0, 1fr);
+    }
+
+    body[data-page="familyPage"] .family-remove-participant-btn,
+    body[data-page="familyPage"] .family-profile-static .family-parent-status {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin-top: 4px;
+    }
+
+    body[data-page="familyPage"] .family-selected-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 21px;
+    }
+
+    body[data-page="familyPage"] .family-invite-row {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="familyPage"] .family-invite-row button {
+        width: 100%;
+    }
+}
+
+
+/* ==================================================
+   BLOCK 19 — CONTROL EMPTY STATES
+================================================== */
+
+body[data-page="familyPage"] .family-activity-empty,
+body[data-page="familyPage"] .family-recurring-empty,
+body[data-page="familyPage"] .family-budget-empty {
+    min-height: 230px;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+body[data-page="familyPage"] .family-empty-state {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 22px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    text-align: center;
+}
+
+body[data-page="familyPage"] .family-empty-state-icon {
+    width: 68px;
+    height: 68px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 22px;
+    background:
+            radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.9), transparent 45%),
+            linear-gradient(135deg, #eef4ff 0%, #e7f0ff 100%);
+
+    color: var(--family-blue);
+    font-size: 30px;
+    line-height: 1;
+
+    box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.9),
+            0 14px 28px rgba(31, 84, 158, 0.08);
+}
+
+body[data-page="familyPage"] .family-empty-state-content {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+}
+
+body[data-page="familyPage"] .family-empty-state-content strong {
+    max-width: 320px;
+
+    color: var(--family-text);
+    font-size: 21px;
+    line-height: 1.15;
+    font-weight: 950;
+    letter-spacing: -0.015em;
+}
+
+body[data-page="familyPage"] .family-empty-state-content p {
+    max-width: 330px;
+    margin: 0;
+
+    color: var(--family-muted);
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 760;
+}
+
+@media (max-width: 1100px) {
+    body[data-page="familyPage"] .family-activity-empty,
+    body[data-page="familyPage"] .family-recurring-empty,
+    body[data-page="familyPage"] .family-budget-empty {
+        min-height: 200px;
+    }
+
+    body[data-page="familyPage"] .family-empty-state-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 20px;
+        font-size: 27px;
+    }
+
+    body[data-page="familyPage"] .family-empty-state-content strong {
+        font-size: 19px;
+    }
+
+    body[data-page="familyPage"] .family-empty-state-content p {
+        font-size: 13px;
+    }
+}

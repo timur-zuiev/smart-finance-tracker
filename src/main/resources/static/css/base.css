@@ -1,0 +1,697 @@
+/* ==============================================================================================================================
+   BASE.CSS
+   Global design system, reset styles and shared UI components.
+
+   Responsibilities:
+   1. Define global CSS variables
+   2. Normalize base browser styles
+   3. Provide shared card, button, form and list styles
+   4. Provide shared modal and language-menu styles
+   5. Provide global theme and loading states
+============================================================================================================================== */
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 1 — DESIGN TOKENS / RESET / BASE
+============================================================================================================================== */
+
+:root {
+    --category-color: #1f6bff;
+    --bg: #eef4fb;
+    --surface: #ffffff;
+    --surface-soft: #f7fbff;
+
+    --line: #d7e3f3;
+    --line-soft: #e8eef7;
+
+    --text: #06143a;
+    --muted: #5d6d8e;
+    --muted-dark: #34425f;
+
+    --blue: #1f6bff;
+    --blue-dark: #1558e8;
+    --blue-soft: #eaf3ff;
+
+    --green: #00a870;
+    --green-soft: #e8f8f0;
+
+    --red: #ff2638;
+    --red-soft: #fff0f2;
+
+    --orange: #f6a51c;
+    --orange-soft: #fff3d8;
+
+    --purple: #7c5cff;
+    --purple-soft: #f2eafe;
+
+    --shadow: 0 18px 40px rgba(23, 45, 84, 0.09);
+    --shadow-soft: 0 10px 24px rgba(23, 45, 84, 0.065);
+
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 18px;
+
+    --container: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background:
+            radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 28%),
+            linear-gradient(180deg, #f7fbff 0, var(--bg) 300px, var(--bg) 100%);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+svg {
+    display: block;
+}
+
+.is-hidden,
+.dashboard-hidden-data,
+.profile-hidden-status,
+.profile-auth-panel.is-hidden,
+.planning-tab-content {
+    display: none !important;
+}
+
+.planning-tab-content.active-planning-tab {
+    display: block !important;
+}
+
+.positive,
+.income-amount {
+    color: var(--green);
+}
+
+.negative,
+.expense-amount {
+    color: var(--red);
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 2 — COMMON UI: CARDS / BUTTONS / FORMS / LISTS
+============================================================================================================================== */
+
+.card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.card-header {
+    margin-bottom: 10px;
+}
+
+.card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.card-header h2 {
+    color: var(--text);
+    font-size: clamp(16px, 1.2vw, 22px);
+    line-height: 1.1;
+    font-weight: 950;
+}
+
+.card-header span,
+.transactions-card-note,
+.wallets-subtitle,
+.helper-text,
+.planning-note {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.dashboard-link-btn,
+.profile-secondary-action,
+.family-secondary-btn,
+.family-wide-link,
+.export-csv-btn,
+.export-pdf-btn,
+.planning-process-btn,
+.wallet-card-actions button,
+.transaction-actions button,
+.profile-info-row button,
+.profile-settings-row > b,
+.profile-privacy-card b,
+.profile-privacy-card button {
+    min-height: 40px;
+    padding: 0 18px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+
+    color: var(--blue);
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dashboard-link-btn {
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.dashboard-link-btn:hover,
+.profile-secondary-action:hover,
+.family-secondary-btn:hover,
+.family-wide-link:hover,
+.export-csv-btn:hover,
+.export-pdf-btn:hover,
+.planning-process-btn:hover,
+.wallet-card-actions button:hover,
+.transaction-actions button:hover,
+.profile-info-row button:hover {
+    border-color: #bcd1ef;
+    background: var(--blue-soft);
+}
+
+.profile-primary-action,
+.planning-primary-btn,
+.family-primary-btn,
+.wallets-add-btn,
+.transaction-form button[type="submit"] {
+    min-height: 54px;
+    padding: 0 24px;
+
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--blue);
+
+    color: #fff;
+    font-weight: 900;
+
+    box-shadow: 0 12px 22px rgba(31, 107, 255, 0.2);
+}
+
+.transaction-form,
+.filter-row,
+.transaction-filters-grid,
+.planning-inline-form,
+.family-invite-form {
+    display: grid;
+    gap: 14px;
+}
+
+.transaction-form input,
+.transaction-form select,
+.transaction-form textarea,
+.filter-row input,
+.filter-row select,
+.transaction-filters-grid input,
+.transaction-filters-grid select {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 14px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+
+    color: var(--text);
+    outline: none;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus,
+.transaction-form textarea:focus,
+.filter-row input:focus,
+.filter-row select:focus,
+.transaction-filters-grid input:focus,
+.transaction-filters-grid select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31, 107, 255, 0.12);
+}
+
+.transaction-field {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+.transaction-field > span {
+    font-size: 13px;
+}
+
+.transaction-list,
+.analytics-list,
+.monthly-summary-box,
+.money-left-box {
+    display: grid;
+    gap: 10px;
+}
+
+.transaction-list li,
+.analytics-row,
+.monthly-summary-item,
+.money-left-card,
+.smart-warning-item,
+.planning-empty-row {
+    min-width: 0;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: #fff;
+}
+
+.analytics-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 0;
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.analytics-row:last-child {
+    border-bottom: 0;
+}
+
+.analytics-category {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.analytics-category > span,
+.dashboard-transaction-icon,
+.wallet-transfer-icon,
+.planning-row-icon,
+.planning-payment-icon {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 8px;
+    background: var(--blue-soft);
+
+    color: var(--blue);
+    font-size: 14px;
+}
+
+.analytics-category strong,
+.analytics-amount {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.analytics-category p,
+.analytics-category small,
+.transaction-description,
+.transaction-account,
+.transaction-date {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.transaction-main-info,
+.transaction-top-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    min-width: 0;
+}
+
+.transaction-main-info {
+    flex-direction: column;
+}
+
+.transaction-type,
+.transaction-category,
+.transaction-account {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+
+    padding: 2px 8px;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface-soft);
+
+    color: #31415f;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.transaction-amount-box {
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+}
+
+.transaction-amount {
+    font-size: 14px;
+    font-weight: 950;
+    white-space: nowrap;
+}
+
+.monthly-summary-item,
+.money-left-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+}
+
+.money-left-card {
+    display: grid;
+}
+
+.money-left-card strong {
+    font-size: 28px;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 3 — LANGUAGE MENU / MODAL UI
+============================================================================================================================== */
+
+/* ---------- CSS BLOCK 3.1 — Language menu ---------- */
+
+.profile-language-menu {
+    position: fixed;
+    z-index: 999;
+
+    display: grid;
+    gap: 6px;
+
+    min-width: 210px;
+    padding: 8px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+
+    box-shadow: var(--shadow);
+}
+
+.profile-language-menu button {
+    min-height: 38px;
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+
+    color: var(--text);
+    text-align: left;
+    font-weight: 900;
+}
+
+.profile-language-menu button.active,
+.profile-language-menu button:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+/* ---------- CSS BLOCK 3.2 — Goal contribution modal ---------- */
+
+.goal-contribution-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+    background: rgba(6, 20, 58, 0.38);
+    backdrop-filter: blur(8px);
+}
+
+.goal-contribution-dialog {
+    position: relative;
+
+    width: min(100%, 420px);
+    padding: 24px;
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow: var(--shadow);
+}
+
+.goal-contribution-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+
+    color: var(--muted);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.goal-contribution-dialog h3 {
+    margin-right: 38px;
+
+    color: var(--text);
+    font-size: 24px;
+    font-weight: 950;
+}
+
+.goal-contribution-dialog p {
+    margin-top: 6px;
+
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.goal-contribution-dialog input {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 18px;
+    padding: 0 14px;
+
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+
+    color: var(--text);
+    outline: none;
+}
+
+.goal-contribution-dialog input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31, 107, 255, 0.12);
+}
+
+.goal-contribution-dialog input.is-invalid {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255, 38, 56, 0.1);
+}
+
+.goal-contribution-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.goal-contribution-cancel,
+.goal-contribution-submit {
+    min-height: 42px;
+    padding: 0 18px;
+
+    border-radius: var(--radius-sm);
+    font-weight: 900;
+}
+
+.goal-contribution-cancel {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+}
+
+.goal-contribution-submit {
+    border: 0;
+    background: var(--blue);
+    color: #fff;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 4 — STATES / THEMES
+============================================================================================================================== */
+
+/* ---------- CSS BLOCK 4.1 — Hidden states ---------- */
+
+/* ---------- CSS BLOCK 4.2 — Balance privacy ---------- */
+
+.balances-hidden #summary p,
+.balances-hidden .dashboard-wallet-preview-balance,
+.balances-hidden .wallet-card-balance strong,
+.balances-hidden #walletsTotalBalance,
+.balances-hidden #monthlySummaryBox strong,
+.balances-hidden #moneyLeftBox strong,
+.balances-hidden .transaction-amount,
+.balances-hidden .analytics-amount {
+    color: transparent !important;
+    text-shadow: 0 0 10px rgba(6, 20, 58, 0.45);
+}
+
+/* ---------- CSS BLOCK 4.3 — Dark theme base ---------- */
+
+body[data-theme="dark"] {
+    --bg: #07111f;
+    --surface: #0d1a2d;
+    --surface-soft: #101f35;
+    --line: #21324d;
+    --line-soft: #1b2a44;
+    --text: #f3f7ff;
+    --muted: #9eacc5;
+    --blue-soft: rgba(31, 107, 255, 0.14);
+    --green-soft: rgba(0, 168, 112, 0.14);
+    --red-soft: rgba(255, 38, 56, 0.14);
+
+    background: linear-gradient(180deg, #07111f 0%, #0a1324 100%);
+}
+
+body[data-theme="dark"] .navbar,
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .summary-card,
+body[data-theme="dark"] .dashboard-wallet-preview,
+body[data-theme="dark"] .wallet-card,
+body[data-theme="dark"] .transaction-form input,
+body[data-theme="dark"] .transaction-form select,
+body[data-theme="dark"] .filter-row input,
+body[data-theme="dark"] .filter-row select,
+body[data-theme="dark"] .profile-info-row,
+body[data-theme="dark"] .profile-settings-row,
+body[data-theme="dark"] .family-goal-row,
+body[data-theme="dark"] .family-personal-goal,
+body[data-theme="dark"] .planning-goal-list li,
+body[data-theme="dark"] .planning-payment-list li,
+body[data-theme="dark"] .chart-card,
+body[data-theme="dark"] .profile-language-menu,
+body[data-theme="dark"] .goal-contribution-dialog {
+    background: var(--surface);
+    color: var(--text);
+}
+
+body[data-theme="dark"] .dashboard-link-btn,
+body[data-theme="dark"] .profile-secondary-action,
+body[data-theme="dark"] .family-secondary-btn,
+body[data-theme="dark"] .family-wide-link,
+body[data-theme="dark"] .wallet-card-actions button,
+body[data-theme="dark"] .transaction-actions button,
+body[data-theme="dark"] .profile-info-row button,
+body[data-theme="dark"] .profile-language-button {
+    background: var(--surface-soft);
+}
+
+body[data-theme="dark"] #summary .summary-card.balance-summary {
+    background: linear-gradient(135deg, #155eea 0%, #2f80ff 100%);
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 5 — AUTH LOADING STATE
+   Hides the main content while JavaScript checks authentication.
+============================================================================================================================== */
+
+body.auth-loading .main-content {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.auth-ready .main-content {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.18s ease;
+}
+
+
+/* ==============================================================================================================================
+   CSS BLOCK 6 — GLOBAL LAYOUT STABILITY
+   Reserves scrollbar space so the navbar does not shift during page load.
+============================================================================================================================== */
+
+html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+}
+
+body {
+    min-height: 100vh;
+}

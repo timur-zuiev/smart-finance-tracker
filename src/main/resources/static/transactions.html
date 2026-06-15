@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ==================================================
+       BLOCK 1 — HEAD / SETTINGS
+    ================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | Smart Finance Tracker</title>
+
+    <!-- Global styles -->
+    <link rel="stylesheet" href="css/base.css?v=transactions-js-render-3">
+    <link rel="stylesheet" href="css/navbar.css?v=transactions-js-render-3">
+    <link rel="stylesheet" href="css/responsive.css?v=transactions-js-render-3">
+
+    <!-- Page styles -->
+    <link rel="stylesheet" href="css/wallets.css?v=transactions-js-render-3">
+    <link rel="stylesheet" href="css/transactions.css?v=transactions-js-render-3">
+
+    <!-- External libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-page="transactionsPage" class="auth-loading">
+
+<div class="app-shell">
+
+    <!-- ================================================== -->
+    <!-- BLOCK 2 — NAVBAR -->
+    <!-- The navbar is rendered through js/navbar.js -->
+    <!-- ================================================== -->
+    <header id="appNavbar" class="navbar"></header>
+
+    <!-- ================================================== -->
+    <!-- BLOCK 3 — MAIN CONTENT -->
+    <!-- The Transactions page is rendered inside this section through JavaScript -->
+    <!-- ================================================== -->
+    <main class="main-content">
+        <section id="transactionsPage" class="page-section active-page transactions-reference-page"></section>
+    </main>
+
+</div>
+
+<!-- ================================================== -->
+<!-- BLOCK 4 — CORE SCRIPTS -->
+<!-- ================================================== -->
+<script src="js/state.js?v=transactions-js-render-3"></script>
+<script src="js/i18n.js?v=transactions-js-render-3"></script>
+<script src="js/helpers.js?v=transactions-js-render-3"></script>
+<script src="js/navbar.js?v=transactions-js-render-3"></script>
+<script src="js/auth.js?v=transactions-js-render-3"></script>
+
+<!-- ================================================== -->
+<!-- BLOCK 5 — SHARED SCRIPTS -->
+<!-- ================================================== -->
+<script src="js/shared/wallet-helpers.js?v=transactions-js-render-3"></script>
+
+<!-- ================================================== -->
+<!-- BLOCK 6 — PAGE SCRIPTS -->
+<!-- ================================================== -->
+<script src="js/transactions.js?v=transactions-js-render-3"></script>
+<script src="js/app-transactions.js?v=transactions-js-render-3"></script>
+
+</body>
+</html>

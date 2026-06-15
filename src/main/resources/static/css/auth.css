@@ -1,0 +1,542 @@
+/* ==============================================================================================================================
+   AUTH.CSS
+   Authentication page styles for Smart Finance Tracker.
+
+   Responsibilities:
+   1. Style the login, registration and password reset page
+   2. Define the auth page background and centered layout
+   3. Style the brand area, feature cards and auth forms
+   4. Style the auth language selector
+   5. Provide responsive fallbacks for tablets and phones
+============================================================================================================================== */
+
+/* ==============================================================================================================================
+   CSS BLOCK 1 — AUTH PAGE BASE
+   Page-level background, typography and main layout.
+============================================================================================================================== */
+
+body[data-page="authPage"] {
+    min-height: 100vh;
+    margin: 0;
+
+    background:
+            radial-gradient(circle at 12% 12%, rgba(37, 104, 255, 0.14), transparent 32%),
+            radial-gradient(circle at 88% 18%, rgba(0, 169, 107, 0.10), transparent 30%),
+            linear-gradient(180deg, #f6f9ff 0%, #eaf1fa 100%);
+
+    color: #07142f;
+}
+
+body[data-page="authPage"] .auth-page {
+    min-height: 100vh;
+    padding: 34px;
+
+    display: grid;
+    place-items: center;
+}
+
+body[data-page="authPage"] .auth-shell {
+    width: min(1120px, 100%);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 430px;
+    gap: 34px;
+    align-items: center;
+}
+
+body[data-page="authPage"] .auth-brand {
+    min-width: 0;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 2 — BRAND AREA
+   Logo, headline and feature cards.
+============================================================================================================================== */
+
+body[data-page="authPage"] .auth-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 42px;
+}
+
+body[data-page="authPage"] .auth-logo {
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1f6bff, #2f82ff);
+
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 950;
+
+    box-shadow: 0 18px 32px rgba(31, 107, 255, 0.24);
+}
+
+body[data-page="authPage"] .auth-logo-row strong {
+    color: #07142f;
+    font-size: 24px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+body[data-page="authPage"] .auth-brand h1 {
+    max-width: 620px;
+    margin: 0;
+
+    color: #07142f;
+    font-size: clamp(46px, 5vw, 76px);
+    line-height: 0.95;
+    font-weight: 950;
+    letter-spacing: -0.055em;
+}
+
+body[data-page="authPage"] .auth-brand p {
+    max-width: 560px;
+    margin: 22px 0 0;
+
+    color: #5d6d8e;
+    font-size: 21px;
+    line-height: 1.35;
+    font-weight: 760;
+}
+
+body[data-page="authPage"] .auth-feature-grid {
+    max-width: 560px;
+    margin-top: 34px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body[data-page="authPage"] .auth-feature {
+    min-height: 104px;
+    padding: 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 12px 28px rgba(31, 84, 158, 0.06);
+}
+
+body[data-page="authPage"] .auth-feature span {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+
+    border-radius: 13px;
+    background: #eef4ff;
+
+    color: #1f6bff;
+    font-size: 18px;
+}
+
+body[data-page="authPage"] .auth-feature strong {
+    display: block;
+
+    color: #07142f;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 3 — AUTH CARD / FORMS
+   Login, registration and password reset card styles.
+============================================================================================================================== */
+
+body[data-page="authPage"] .auth-card {
+    width: 100%;
+    padding: 28px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 26px 70px rgba(7, 20, 47, 0.12);
+}
+
+body[data-page="authPage"] .auth-card-header {
+    margin-bottom: 24px;
+}
+
+body[data-page="authPage"] .auth-card-header h2 {
+    margin: 0;
+
+    color: #07142f;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.035em;
+}
+
+body[data-page="authPage"] .auth-card-header p {
+    margin: 10px 0 0;
+
+    color: #657490;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 720;
+}
+
+body[data-page="authPage"] .auth-form {
+    display: grid;
+    gap: 14px;
+}
+
+body[data-page="authPage"] .auth-field {
+    display: grid;
+    gap: 8px;
+}
+
+body[data-page="authPage"] .auth-field span {
+    color: #25385f;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+body[data-page="authPage"] .auth-field input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 17px;
+    background: #ffffff;
+
+    color: #07142f;
+    font-size: 15px;
+    font-weight: 760;
+
+    outline: none;
+    transition: 0.16s ease;
+}
+
+body[data-page="authPage"] .auth-field input:focus {
+    border-color: rgba(31, 107, 255, 0.55);
+    box-shadow: 0 0 0 4px rgba(31, 107, 255, 0.10);
+}
+
+body[data-page="authPage"] .auth-main-btn {
+    height: 56px;
+    margin-top: 6px;
+
+    border: 0;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1f6bff, #2f82ff);
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 950;
+
+    cursor: pointer;
+    box-shadow: 0 18px 34px rgba(31, 107, 255, 0.24);
+    transition: 0.16s ease;
+}
+
+body[data-page="authPage"] .auth-main-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 38px rgba(31, 107, 255, 0.28);
+}
+
+body[data-page="authPage"] .auth-error {
+    display: none;
+
+    padding: 12px 14px;
+
+    border: 1px solid rgba(255, 49, 88, 0.20);
+    border-radius: 15px;
+    background: #fff0f3;
+
+    color: #ff3158;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 850;
+}
+
+body[data-page="authPage"] .auth-error.is-visible {
+    display: block;
+}
+
+body[data-page="authPage"] .auth-links {
+    margin-top: 22px;
+
+    display: grid;
+    gap: 10px;
+
+    text-align: center;
+}
+
+body[data-page="authPage"] .auth-link-btn {
+    border: 0;
+    background: transparent;
+
+    color: #1f6bff;
+    font-size: 14px;
+    font-weight: 900;
+
+    cursor: pointer;
+}
+
+body[data-page="authPage"] .auth-link-btn:hover {
+    text-decoration: underline;
+}
+
+body[data-page="authPage"] .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 4px 0;
+
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body[data-page="authPage"] .auth-divider::before,
+body[data-page="authPage"] .auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2eaf6;
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 4 — RESPONSIVE LAYOUT
+   Tablet and phone layout adjustments.
+============================================================================================================================== */
+
+@media (max-width: 920px) {
+    body[data-page="authPage"] .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="authPage"] .auth-brand {
+        text-align: center;
+    }
+
+    body[data-page="authPage"] .auth-logo-row {
+        justify-content: center;
+        margin-bottom: 26px;
+    }
+
+    body[data-page="authPage"] .auth-brand h1,
+    body[data-page="authPage"] .auth-brand p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    body[data-page="authPage"] .auth-feature-grid {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    body[data-page="authPage"] .auth-page {
+        padding: 18px;
+    }
+
+    body[data-page="authPage"] .auth-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="authPage"] .auth-card {
+        padding: 22px;
+        border-radius: 26px;
+    }
+
+    body[data-page="authPage"] .auth-card-header h2 {
+        font-size: 30px;
+    }
+}
+
+/* ==============================================================================================================================
+   CSS BLOCK 5 — AUTH LANGUAGE SELECTOR
+   Keeps the language selector independent from the auth card heading layout.
+============================================================================================================================== */
+
+body[data-page="authPage"] .auth-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+
+    margin-bottom: 42px;
+}
+
+body[data-page="authPage"] .auth-top-row .auth-logo-row {
+    margin-bottom: 0;
+}
+
+body[data-page="authPage"] .auth-card {
+    position: relative;
+}
+
+body[data-page="authPage"] .auth-card-header-with-language {
+    position: relative;
+
+    display: block;
+    padding-right: 0;
+}
+
+body[data-page="authPage"] .auth-card-header-with-language > div {
+    min-width: 0;
+}
+
+body[data-page="authPage"] .auth-card-header-with-language h2 {
+    max-width: calc(100% - 185px);
+}
+
+body[data-page="authPage"] .auth-card-header-with-language p {
+    max-width: 100%;
+    padding-right: 0;
+}
+
+body[data-page="authPage"] .auth-language-selector {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 20;
+}
+
+body[data-page="authPage"] .auth-language-button {
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    background: #f5f9ff;
+
+    color: #07142f;
+    font-size: 13px;
+    font-weight: 950;
+
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(31, 84, 158, 0.06);
+    transition: 0.16s ease;
+}
+
+body[data-page="authPage"] .auth-language-button:hover {
+    border-color: rgba(31, 107, 255, 0.35);
+    background: #ffffff;
+    box-shadow: 0 12px 24px rgba(31, 84, 158, 0.10);
+    transform: translateY(-1px);
+}
+
+body[data-page="authPage"] .auth-language-button span {
+    font-size: 16px;
+    line-height: 1;
+}
+
+body[data-page="authPage"] .auth-language-button strong {
+    max-width: 110px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 950;
+}
+
+body[data-page="authPage"] .auth-language-button em {
+    color: #1f6bff;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 950;
+}
+
+body[data-page="authPage"] .auth-language-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 30;
+
+    width: 250px;
+    padding: 10px;
+
+    display: none;
+    gap: 6px;
+
+    border: 1px solid #dbe7f7;
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow: 0 24px 60px rgba(7, 20, 47, 0.16);
+}
+
+body[data-page="authPage"] .auth-language-menu.is-open {
+    display: grid;
+}
+
+body[data-page="authPage"] .auth-language-menu button {
+    min-height: 48px;
+    padding: 0 16px;
+
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+
+    color: #07142f;
+    font-size: 15px;
+    font-weight: 950;
+    text-align: left;
+
+    cursor: pointer;
+    transition: 0.16s ease;
+}
+
+body[data-page="authPage"] .auth-language-menu button:hover,
+body[data-page="authPage"] .auth-language-menu button.active {
+    background: #eef4ff;
+    color: #1f6bff;
+}
+
+@media (max-width: 560px) {
+    body[data-page="authPage"] .auth-card-header-with-language {
+        padding-top: 54px;
+    }
+
+    body[data-page="authPage"] .auth-card-header-with-language h2 {
+        max-width: 100%;
+    }
+
+    body[data-page="authPage"] .auth-language-selector {
+        left: 0;
+        right: 0;
+    }
+
+    body[data-page="authPage"] .auth-language-button {
+        width: 100%;
+    }
+
+    body[data-page="authPage"] .auth-language-button strong {
+        max-width: none;
+    }
+
+    body[data-page="authPage"] .auth-language-menu {
+        width: 100%;
+        left: 0;
+        right: auto;
+    }
+}
