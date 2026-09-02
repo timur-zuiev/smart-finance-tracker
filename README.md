@@ -136,51 +136,59 @@ Key capabilities:
 
 ![Family Control](screenshots/control.png)
 
-## Profile
+## ⚙ Local Setup
 
-![Profile](screenshots/profile.png)
+### Requirements
 
----
+- Java 17
+- PostgreSQL
+- Git
 
-# ⚙ Local Setup
-
-Clone repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/timur-zuiev/smart-finance-tracker.git
+cd smart-finance-tracker
 ```
 
-Create local database:
-
-```sql
-CREATE DATABASE smart_finance_tracker;
-```
-
-Create:
-
-```text
-src/main/resources/application-local.properties
-```
-
-Example:
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/smart_finance_tracker
-spring.datasource.username=postgres
-spring.datasource.password=your_password
-```
-
-Run application:
+### 2. Create the PostgreSQL database
 
 ```bash
-mvn spring-boot:run
+createdb smart_finance_tracker
 ```
 
-Open:
+### 3. Configure database environment variables
+
+```bash
+export DB_URL="jdbc:postgresql://localhost:5432/smart_finance_tracker"
+export DB_USERNAME="your_postgresql_username"
+export DB_PASSWORD="your_postgresql_password"
+```
+
+If your PostgreSQL installation does not require a password, DB_PASSWORD can be empty.
+
+### 4. Run the application
+
+macOS / Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+Hibernate will create the required database tables automatically.
+
+### 5. Open the application
 
 ```text
 http://localhost:8080/auth.html
 ```
+
 
 ---
 
